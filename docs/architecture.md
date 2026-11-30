@@ -1,0 +1,76 @@
+# Ascend — Architecture
+
+## Overview
+
+Ascend is a Next.js app hosted on Vercel, backed by Supabase (Postgres and Auth) in Singapore. All AI calls go from the server to the provider through the AI SDK, and scheduled jobs run from Supabase Cron.
+
+## Stack
+
+- Next.js (App Router) and TypeScript
+- Supabase: Postgres, Auth, row-level security, Cron
+- Supabase CLI for migrations (hand-written SQL)
+- Vercel AI SDK with direct provider keys
+- Gemini 3.5 Transcribe for student voice input (model set in env)
+- Tailwind CSS and shadcn/ui
+- next-intl for interface text
+- Zod for validation
+- Vitest (unit tests) and pgTAP (database tests)
+- GitHub Actions for CI
+- pnpm, ESLint, Prettier
+
+## Environments
+
+- Two Supabase projects: dev and live. Local development and CI use dev. Vercel production uses live.
+- The agent only ever uses dev credentials.
+- Migrations are pushed to dev during a slice and applied to live automatically on merge to main (Supabase GitHub integration).
+
+## Codemap
+
+`app/` holds routes only. All other code lives in `components/` and `lib/`.
+
+```
+proxy.ts           session refresh, IP allowlist, role-based route protection
+app/               routes: (student), (teacher), (admin), api/ for scheduled jobs
+components/
+  ui/              shadcn components, the only place the UI library is imported
+content/
+  toolkit/         teacher toolkit articles, one Markdown file per article per language (en, km)
+lib/
+  ai/              provider registry, transcription, objective summary, classification
+  supabase/        browser, server and admin database clients
+messages/          interface text (en, km)
+prompts/           AI prompts, one file per prompt
+supabase/
+  migrations/      schema changes, applied to live on merge
+  tests/database/  pgTAP access tests
+```
+
+## Key flows
+
+- **Lesson:** each learning objective has its own chat. When an objective completes, a summary of how the student did is stored, and the final chat uses those summaries as context.
+- **Voice input:** students can speak instead of typing. The recording is transcribed on the server and placed in the message box to review before sending. Audio is never stored.
+- **Accounts:** the admin creates every account. Users sign in with a username and password, with no email of their own.
+- **Teacher controls:** the teacher chooses which lessons their class can access. Starting a quiz, research test or questionnaire locks students' chats until it ends.
+- **Teacher analytics:** the dashboard reads the stored objective summaries. It never calls the AI.
+- **Teacher toolkit:** guides are Markdown files in content/toolkit/, rendered in the teacher area.
+- **Research classification:** student messages are submitted as a nightly batch, and results are collected on a later run.
+
+## Invariants
+
+- Every table has row-level security switched on and explicit grants in its migration.
+- Schema changes happen only through migrations.
+- The quiz and test lock is enforced on the server.
+- Scheduled jobs are safe to run twice. Their routes skip the IP allowlist and are protected by a secret.
+- Audio is never stored.
+- Logs never contain student data: messages, transcripts, AI prompts, or any field from the student record, including usernames. Log the student ID instead.
+- Interface text comes from translation files, never hard-coded.
+- Model names come from env, never hard-coded.
+- AI prompts live in `prompts/`, one file per prompt. Code fills in placeholders and never contains prompt text.
+- Only `components/ui/` imports the UI library. Everything else uses those components.
+- research and private schemas are accessed only by server code.
+
+## Decisions
+
+- **No ORM.** Schema changes are hand-written SQL migrations through the Supabase CLI.
+- **No Docker.** Development and database tests run against the dev project. Database tests use pgTAP through psql, not `supabase start` or `supabase test db`, so the project works on any laptop.
+- **No end-to-end tests.** Unit and database tests only. Full journeys are tested manually each slice, which keeps CI fast.

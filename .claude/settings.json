@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "defaultMode": "plan",
+    "ask": [
+      "Bash(pnpm add *)",
+      "Bash(pnpm remove *)",
+      "Bash(supabase link *)",
+      "Bash(gh pr create *)",
+      "Edit(.github/**)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Read(!.env.example)",
+      "Edit(**/*.md)",
+      "Edit(!docs/agent_context.md)",
+      "Bash(gh pr merge *)",
+      "Bash(git push origin main *)",
+      "Bash(git push --force *)"
+    ]
+  },
+  "autoMemoryEnabled": false
+}
