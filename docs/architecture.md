@@ -11,12 +11,12 @@ Ascend is a Next.js app hosted on Vercel, backed by Supabase (Postgres and Auth)
 - Supabase CLI for migrations (hand-written SQL)
 - Vercel AI SDK with direct provider keys
 - Gemini 3.5 Transcribe for student voice input (model set in env)
-- Tailwind CSS and shadcn/ui
+- Tailwind CSS and shadcn/ui (Radix)
 - next-intl for interface text
 - Zod for validation
 - Vitest (unit tests) and pgTAP (database tests)
 - GitHub Actions for CI
-- pnpm, ESLint, Prettier
+- Node 24, pnpm, ESLint, Prettier
 
 ## Environments
 
@@ -66,7 +66,7 @@ supabase/
 - Interface text comes from translation files, never hard-coded.
 - Model names come from env, never hard-coded.
 - AI prompts live in `prompts/`, one file per prompt. Code fills in placeholders and never contains prompt text.
-- Only `components/ui/` imports the UI library. Everything else uses those components.
+- Only `components/ui/` imports the UI library. Everything else uses those components. ESLint enforces this.
 - research and private schemas are accessed only by server code.
 
 ## Decisions
