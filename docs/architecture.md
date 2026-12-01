@@ -23,6 +23,7 @@ Ascend is a Next.js app hosted on Vercel, backed by Supabase (Postgres and Auth)
 - Two Supabase projects: dev and live. Local development and CI use dev. Vercel production uses live.
 - The agent only ever uses dev credentials.
 - Migrations are pushed to dev during a slice and applied to live automatically on merge to main (Supabase GitHub integration).
+- Production runs at `app.projectascend.org`.
 
 ## Codemap
 
