@@ -1,0 +1,15 @@
+{
+  "Metadata": {
+    "title": "Ascend"
+  },
+  "Home": {
+    "title": "Ascend"
+  },
+  "Auth": {
+    "username": "Username",
+    "password": "Password"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  }
+}
