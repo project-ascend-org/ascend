@@ -38,7 +38,7 @@ The issue sets scope, the roadmap sets order, and product.md settles direction. 
 
 ## Boundaries
 
-- **Always:** work on a branch named `slice/<issue-number>-<short-name>`. Run all checks before asking for review. Make schema changes through migrations.
+- **Always:** work on a branch named `slice/<issue-number>-<short-name>`, even if the session assigned a different branch. You have permission to create and push these branches. Run all checks before asking for review. Make schema changes through migrations.
 - **Ask first:** adding a dependency. Changing CI, settings or environment setup. Anything outside the issue.
 - **Never:** use live credentials. Read `.env` files. Commit secrets. Merge pull requests or push to main. Remove a failing test to make the suite pass.
 
