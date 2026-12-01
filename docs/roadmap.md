@@ -4,7 +4,7 @@ A general guide to the order of work. GitHub issues set the actual scope and ord
  
 1. **Foundations:** The app deploys automatically with checks on every pull request. The admin can create accounts, and students and teachers can sign in to their own area of the app in English or Khmer.
    - [x] Project setup and CI: Next.js, TypeScript, pnpm, Tailwind and shadcn/ui, ESLint and Prettier, Vitest, codemap folders, checks on every pull request, main protected, production deploy on merge
-   - [ ] Interface languages: English and Khmer interface text, Khmer font, language switch
+   - [x] Interface languages: English and Khmer interface text, Khmer font, language switch
    - [ ] Database setup: dev and live Supabase, schemas and grants, first tables (languages, schools, classes), database tests in CI, generated types, live migrations on merge
    - [ ] Sign-in and roles: profiles and class membership, username sign-in, separate areas for students, teachers and admin, saved language setting
    - [ ] Account management: admin creates schools, classes and accounts, assigns classes, resets passwords

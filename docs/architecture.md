@@ -38,6 +38,7 @@ content/
   toolkit/         teacher toolkit articles, one Markdown file per article per language (en, km)
 lib/
   ai/              provider registry, transcription, objective summary, classification
+  i18n/            language config, language choice, message loading
   supabase/        browser, server and admin database clients
 messages/          interface text (en, km)
 prompts/           AI prompts, one file per prompt
