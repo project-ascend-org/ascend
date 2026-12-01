@@ -1,0 +1,3 @@
+# Markdown docs are edited by hand
+*.md
+pnpm-lock.yaml
