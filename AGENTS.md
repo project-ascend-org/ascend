@@ -12,6 +12,8 @@ Read at the start of every slice:
 
 Read `docs/data_model.md` before touching the database.
 
+Next.js changes fast. Before writing Next.js code, read the guide for the installed version in `node_modules/next/dist/docs/`.
+
 The issue sets scope, the roadmap sets order, and product.md settles direction. If a task conflicts with an invariant or decision in architecture.md, stop and flag it to Steven. Don't work around it or change it yourself.
 
 ## Slice workflow
@@ -53,7 +55,11 @@ The issue sets scope, the roadmap sets order, and product.md settles direction. 
 
 ## Commands
 
-Added in the first slice.
+- `pnpm dev`: run the app at http://localhost:3000
+- `pnpm check`: typecheck, lint, format check and tests. Run before asking for review.
+- `pnpm typecheck`, `pnpm lint`, `pnpm test`: run one check
+- `pnpm format`: fix formatting
+- `pnpm build`: production build (CI also runs this)
 
 ## Docs and issues
 
