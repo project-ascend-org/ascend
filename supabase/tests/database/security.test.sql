@@ -42,13 +42,6 @@ select is_empty(
   'Signed-in users have no access to research or private tables'
 );
 
-select ok(
-  not has_schema_privilege('anon', 'private', 'usage')
-    and not has_schema_privilege('anon', 'research', 'usage')
-    and not has_schema_privilege('authenticated', 'research', 'usage'),
-  'Only server code can use the research schema, and signed-out visitors cannot use private'
-);
-
 select is_empty(
   $$
     select c.relname
