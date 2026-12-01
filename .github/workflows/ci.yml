@@ -28,3 +28,16 @@ jobs:
       - run: pnpm format:check
       - run: pnpm test
       - run: pnpm build
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      # psql is preinstalled on GitHub's Ubuntu runners.
+      - run: node supabase/tests/run.mjs
+        env:
+          TEST_DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
