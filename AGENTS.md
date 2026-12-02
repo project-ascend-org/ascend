@@ -32,7 +32,7 @@ The issue sets scope, the roadmap sets order, and product.md settles direction. 
 7. Give Steven the doc changes as Markdown to paste: tick the slice in roadmap.md, update the codemap in architecture.md if top-level folders changed, and data_model.md if tables changed.
 8. Add to agent_context.md only notes critical to future development. Keep them short. Often there is nothing to add.
 9. If the slice finishes a block, plan the next block's slices with Steven and give him the roadmap text.
-10. Make sure the next slice has a GitHub issue. If not, draft one with Steven.
+10. Make sure the next slice has a GitHub issue. If not, share the roadmap item, let steven draft the issue, refine it, and once steven confirms add it to github.
 11. Confirm everything is done and ask permission to open the pull request. Open it, link the issue, and say **MERGE READY**.
 12. Wait for Steven to merge and confirm. Then sync main, delete the slice branch, give Steven any important notes, and finish with a clear **SLICE CLOSED** banner.
 
@@ -60,6 +60,8 @@ The issue sets scope, the roadmap sets order, and product.md settles direction. 
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`: run one check
 - `pnpm format`: fix formatting
 - `pnpm build`: production build (CI also runs this)
+- `pnpm test:db`: database tests against dev (needs psql and `TEST_DATABASE_URL`)
+- `pnpm db:types`: regenerate database types from the linked dev project
 
 ## Docs and issues
 

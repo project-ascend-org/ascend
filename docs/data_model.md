@@ -12,6 +12,8 @@
 - Columns are nullable unless notes say not null. Primary keys are always not null.
 - Fixed values: text with a check constraint, not enums. Lists: `jsonb`.
 - Content is soft-deleted (`deleted_at`). People are hard-deleted, cascading into `research`.
+- The admin reads every public table and writes every one not marked server only.
+- Soft-deleted rows are visible only to the admin.
 
 ## Tables
 
@@ -150,7 +152,7 @@ Read and write: same as `lessons`.
 | quiz_active | boolean | not null, default false. End-of-lesson quiz in progress |
 | created_at | timestamptz | not null, default now() |
 
-Read: members of the class. Write: teachers of the class, admin.
+Read: members of the class. Write: teachers of the class (add rows, switch `is_active` and `quiz_active`), admin.
 
 ### objectives (public)
 
@@ -244,7 +246,7 @@ Read: teachers, admin. Write: admin.
 | is_active | boolean | not null, default false. Form in progress for the class |
 | created_at | timestamptz | not null, default now() |
 
-Read: members of the class. Write: teachers of the class, admin.
+Read: members of the class. Write: teachers of the class (add rows, switch `is_active`), admin.
 
 ### questions (public)
 
