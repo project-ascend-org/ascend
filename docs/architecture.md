@@ -39,7 +39,7 @@ content/
 lib/
   ai/              provider registry, transcription, objective summary, classification
   i18n/            language config, language choice, message loading
-  supabase/        browser, server and admin database clients
+  supabase/        browser, server and admin database clients, generated types
 messages/          interface text (en, km)
 prompts/           AI prompts, one file per prompt
 supabase/
@@ -69,7 +69,7 @@ supabase/
 - Model names come from env, never hard-coded.
 - AI prompts live in `prompts/`, one file per prompt. Code fills in placeholders and never contains prompt text.
 - Only `components/ui/` imports the UI library. Everything else uses those components. ESLint enforces this.
-- research and private schemas are accessed only by server code.
+- Tables in research and private are accessed only by server code. private also holds the helper functions that access rules use.
 
 ## Decisions
 
