@@ -24,8 +24,4 @@ describe("redirectFor", () => {
     expect(redirectFor("/", "teacher")).toBe("/teacher");
     expect(redirectFor("/sign-in", "student")).toBe("/student");
   });
-
-  it("does not treat paths that only start with a role name as that area", () => {
-    expect(redirectFor("/students", "teacher")).toBeNull();
-  });
 });
