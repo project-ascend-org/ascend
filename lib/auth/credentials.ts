@@ -20,6 +20,10 @@ export const passwordSchema = z
   .max(72)
   .regex(/^[\x21-\x7e]+$/);
 
+// Passwords the admin sets. Supabase Auth on dev and live needs at least 6
+// characters.
+export const newPasswordSchema = passwordSchema.min(6);
+
 export const credentialsSchema = z.object({
   username: usernameSchema,
   password: passwordSchema,

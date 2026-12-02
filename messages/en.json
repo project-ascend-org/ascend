@@ -16,10 +16,178 @@
   },
   "Areas": {
     "student": "Student area",
-    "teacher": "Teacher area",
-    "admin": "Admin area"
+    "teacher": "Teacher area"
   },
   "LanguageSwitcher": {
     "label": "Language"
+  },
+  "Admin": {
+    "nav": {
+      "label": "Admin menu",
+      "home": "Home",
+      "schools": "Schools",
+      "accounts": "Accounts"
+    },
+    "home": {
+      "title": "Admin",
+      "schools": "Schools",
+      "classes": "Classes",
+      "students": "Students",
+      "teachers": "Teachers",
+      "newAccount": "New account",
+      "importAccounts": "Import accounts"
+    },
+    "save": "Save",
+    "saved": "Saved.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "deleteTitle": "Delete {name}?",
+    "errors": {
+      "failed": "Something went wrong. Check the internet connection and try again.",
+      "schoolNotEmpty": "Delete this school's classes first. Only an empty school can be deleted.",
+      "classNotEmpty": "Remove this class's members first. Only an empty class can be deleted.",
+      "name": "Enter a name.",
+      "grade": "Choose a grade from 7 to 12.",
+      "username": "Use lowercase English letters and numbers, joined by single dots, dashes or underscores.",
+      "usernameTaken": "This username is already taken.",
+      "fullName": "Enter a full name of up to 100 characters.",
+      "password": "Use at least 6 characters: English letters, numbers and symbols, with no spaces.",
+      "role": "Choose a role.",
+      "languageId": "Choose a language.",
+      "classIds": "Choose exactly one class for a student.",
+      "examplePreferences": "Keep this under 1,000 characters.",
+      "deliveryPreferences": "Keep this under 1,000 characters."
+    },
+    "schools": {
+      "title": "Schools",
+      "name": "School name",
+      "add": "Add school",
+      "classCount": "Classes",
+      "empty": "No schools yet."
+    },
+    "school": {
+      "classes": "Classes",
+      "noClasses": "No classes yet.",
+      "members": "Members",
+      "addClass": "Add class",
+      "rename": "Rename school",
+      "delete": "Delete school",
+      "deleteDescription": "This can't be undone."
+    },
+    "classForm": {
+      "name": "Class name",
+      "grade": "Grade",
+      "chooseGrade": "Choose a grade",
+      "gradeValue": "Grade {grade}"
+    },
+    "class": {
+      "teachers": "Teachers",
+      "students": "Students",
+      "noTeachers": "No teachers yet.",
+      "noStudents": "No students yet.",
+      "assignHint": "To add someone to this class, open their account and choose the class there.",
+      "edit": "Edit class",
+      "delete": "Delete class",
+      "deleteDescription": "This can't be undone."
+    },
+    "roles": {
+      "student": "Student",
+      "teacher": "Teacher"
+    },
+    "accounts": {
+      "title": "Accounts",
+      "new": "New account",
+      "import": "Import from CSV",
+      "search": "Name or username",
+      "school": "School",
+      "class": "Class",
+      "role": "Role",
+      "allSchools": "All schools",
+      "allClasses": "All classes",
+      "allRoles": "All roles",
+      "filter": "Filter",
+      "count": "{count, plural, one {# account} other {# accounts}}"
+    },
+    "accountForm": {
+      "username": "Username",
+      "usernameHint": "Lowercase English letters and numbers. Join words with a dot, dash or underscore.",
+      "fullName": "Full name",
+      "password": "Password",
+      "passwordHint": "At least 6 characters: English letters, numbers and symbols, with no spaces.",
+      "role": "Role",
+      "language": "Language",
+      "class": "Class",
+      "chooseClass": "Choose a class",
+      "classes": "Classes",
+      "noClasses": "Add a school and a class first.",
+      "examplePreferences": "Example preferences",
+      "deliveryPreferences": "Delivery preferences",
+      "theme": "Theme",
+      "defaultTheme": "Default",
+      "created": "Created",
+      "create": "Create account"
+    },
+    "account": {
+      "details": "Details",
+      "newPassword": "New password",
+      "setPassword": "Set password",
+      "passwordSet": "Password changed.",
+      "delete": "Delete account",
+      "deleteDescription": "Their chats and progress are deleted too, and they can't sign in again. This can't be undone."
+    },
+    "import": {
+      "back": "Accounts",
+      "title": "Import accounts",
+      "steps": {
+        "template": "Download the template and fill in one row for each account.",
+        "save": "Save it as CSV UTF-8. In Excel: File > Save As > CSV UTF-8 (Comma delimited).",
+        "upload": "Upload the file. Nothing is created until the whole file is correct."
+      },
+      "template": "Download template",
+      "columnsTitle": "Columns",
+      "column": "Column",
+      "whatToEnter": "What to enter",
+      "columns": {
+        "username": "Lowercase English letters and numbers. Join words with a dot, dash or underscore, like sokha.chan.",
+        "full_name": "The person's full name, in any language.",
+        "role": "student or teacher.",
+        "password": "At least 6 characters: English letters, numbers and symbols, with no spaces.",
+        "school": "The school's name, as it appears in Ascend.",
+        "class": "The class's name in that school, as it appears in Ascend.",
+        "language": "Optional. km for Khmer or en for English. Khmer if left empty."
+      },
+      "oneClass": "Each row adds the account to one class. Add a teacher's other classes on their account page afterwards.",
+      "file": "CSV file",
+      "submit": "Import",
+      "importing": "Importing…",
+      "created": "{count, plural, one {# account} other {# accounts}} created.",
+      "viewAccounts": "View accounts",
+      "mistakesTitle": "Nothing was created. Fix these mistakes in the file and import it again.",
+      "errors": {
+        "noFile": "Choose a CSV file.",
+        "tooLarge": "The file is too large. Split it into files of up to {max} accounts.",
+        "failed": "The import didn't finish, so no accounts were created. Check the internet connection and try again."
+      },
+      "problems": {
+        "unclosedQuote": "Line {line}: a quote mark is opened but never closed.",
+        "missingColumn": "Line {line}: the “{value}” column is missing.",
+        "unknownColumn": "Line {line}: “{value}” isn't a column Ascend knows.",
+        "duplicateColumn": "Line {line}: the “{value}” column appears twice.",
+        "noRows": "Line {line}: the file has no accounts in it.",
+        "tooManyRows": "Line {line}: the file has more than {max} accounts. Split it into smaller files.",
+        "extraCells": "Line {line}: there are more cells than columns. Put quote marks around any name with a comma in it.",
+        "emptyCell": "Line {line}: the {value} cell is empty.",
+        "username": "Line {line}: “{value}” isn't a valid username. Use lowercase English letters and numbers.",
+        "duplicateUsername": "Line {line}: the username “{value}” is used more than once in the file.",
+        "usernameTaken": "Line {line}: the username “{value}” is already taken.",
+        "fullName": "Line {line}: the full name is longer than 100 characters.",
+        "role": "Line {line}: the role must be student or teacher, not “{value}”.",
+        "password": "Line {line}: the password needs at least 6 characters: English letters, numbers and symbols, with no spaces.",
+        "language": "Line {line}: the language must be km or en, not “{value}”.",
+        "schoolNotFound": "Line {line}: there's no school called “{value}”.",
+        "classNotFound": "Line {line}: that school has no class called “{value}”.",
+        "classAmbiguous": "Line {line}: more than one class in that school is called “{value}”. Rename one of them first."
+      }
+    }
   }
 }
