@@ -38,6 +38,7 @@ content/
   toolkit/         teacher toolkit articles, one Markdown file per article per language (en, km)
 lib/
   ai/              provider registry, transcription, objective summary, classification
+  auth/            credentials, sign-in and sign-out, role routing, session checks
   i18n/            language config, language choice, message loading
   supabase/        browser, server and admin database clients, generated types
 messages/          interface text (en, km)
@@ -51,7 +52,7 @@ supabase/
 
 - **Lesson:** each learning objective has its own chat. When an objective completes, a summary of how the student did is stored, and the final chat uses those summaries as context.
 - **Voice input:** students can speak instead of typing. The recording is transcribed on the server and placed in the message box to review before sending. Audio is never stored.
-- **Accounts:** the admin creates every account. Users sign in with a username and password, with no email of their own.
+- **Accounts:** the admin creates every account. Users sign in with a username and password, with no email of their own. Each username maps to a placeholder email (`<username>@invalid.projectascend.org`). A Supabase Auth hook adds the user's role to their token, so the proxy routes by role without a database query.
 - **Teacher controls:** the teacher chooses which lessons their class can access. Starting a quiz, research test or questionnaire locks students' chats until it ends.
 - **Teacher analytics:** the dashboard reads the stored objective summaries. It never calls the AI.
 - **Teacher toolkit:** guides are Markdown files in content/toolkit/, rendered in the teacher area.
@@ -70,6 +71,7 @@ supabase/
 - AI prompts live in `prompts/`, one file per prompt. Code fills in placeholders and never contains prompt text.
 - Only `components/ui/` imports the UI library. Everything else uses those components. ESLint enforces this.
 - Tables in research and private are accessed only by server code. private also holds the helper functions that access rules use.
+- Every page in a role's area calls `requireRole()`. The proxy's role check is only a first pass.
 
 ## Decisions
 

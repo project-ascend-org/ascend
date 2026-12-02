@@ -64,7 +64,7 @@ Read: members of the class. Write: admin.
 | delivery_preferences | text | Students only |
 | created_at | timestamptz | not null, default now() |
 
-Read: self, teachers of the user's classes, admin. Write: server only.
+Read: self, teachers of the user's classes, admin. Supabase Auth reads `profile_id` and `role` for the access token hook. Write: server only.
 
 ### profile_classes (public)
 

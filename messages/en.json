@@ -2,12 +2,22 @@
   "Metadata": {
     "title": "Ascend"
   },
-  "Home": {
-    "title": "Ascend"
-  },
   "Auth": {
+    "title": "Sign in",
     "username": "Username",
-    "password": "Password"
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "errors": {
+      "invalid": "Username or password is incorrect.",
+      "busy": "Too many sign-in attempts. Wait a minute and try again.",
+      "unavailable": "Can't sign in right now. Check the internet connection and try again."
+    }
+  },
+  "Areas": {
+    "student": "Student area",
+    "teacher": "Teacher area",
+    "admin": "Admin area"
   },
   "LanguageSwitcher": {
     "label": "Language"

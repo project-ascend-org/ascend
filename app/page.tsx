@@ -1,19 +1,12 @@
-import { useTranslations } from "next-intl";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { redirect } from "next/navigation";
+import { homePath, signInPath } from "@/lib/auth/routes";
+import { getSessionUser } from "@/lib/auth/session";
 
-export default function Home() {
-  const t = useTranslations();
+// Reads the session, so the page waits for the request.
+export const instant = false;
 
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6">
-      <h1 className="text-4xl font-semibold tracking-tight">
-        {t("Home.title")}
-      </h1>
-      <ul className="text-center">
-        <li>{t("Auth.username")}</li>
-        <li>{t("Auth.password")}</li>
-      </ul>
-      <LanguageSwitcher />
-    </main>
-  );
+// The proxy normally redirects first. This covers any request it skips.
+export default async function Home() {
+  const user = await getSessionUser();
+  redirect(user ? homePath(user.role) : signInPath);
 }
