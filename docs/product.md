@@ -11,6 +11,7 @@ In these schools, teachers often lack the subject knowledge or time to answer st
 - Used in class, on laptops, during a teacher-led lesson.
 - Internet is mostly stable, but the app should tolerate brief drops.
 - Khmer and English at launch. Languages are held in the database so more can be added later.
+- The platform will also support homeschooled accounts that use the same platform with adjusted features for use and parental control.
 
 ## Users
 

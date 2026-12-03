@@ -73,3 +73,29 @@ select lives_ok(
      values (tests.id('teacher_a'), tests.id('class_b')) $$,
   'The admin can assign classes'
 );
+
+-- Deleting. The admin area relies on the database refusing to delete a school
+-- that still has classes, or a class that still has members.
+
+reset role;
+insert into tests.fixtures (name) values ('school_c'), ('class_c');
+insert into public.schools (school_id, name)
+values (tests.id('school_c'), 'School C');
+insert into public.classes (class_id, school_id, name, grade)
+values (tests.id('class_c'), tests.id('school_c'), 'Grade 7C', 7);
+insert into public.profile_classes (profile_id, class_id)
+values (tests.id('teacher_b'), tests.id('class_c'));
+
+select tests.act_as('admin');
+
+select throws_ok(
+  $$ delete from public.schools where school_id = tests.id('school_c') $$,
+  '23503', null,
+  'A school with classes cannot be deleted'
+);
+
+select throws_ok(
+  $$ delete from public.classes where class_id = tests.id('class_c') $$,
+  '23503', null,
+  'A class with members cannot be deleted'
+);

@@ -33,10 +33,12 @@ Ascend is a Next.js app hosted on Vercel, backed by Supabase (Postgres and Auth)
 proxy.ts           session refresh, IP allowlist, role-based route protection
 app/               routes: (student), (teacher), (admin), api/ for scheduled jobs
 components/
+  admin/           admin area forms, filters and delete confirmations
   ui/              shadcn components, the only place the UI library is imported
 content/
   toolkit/         teacher toolkit articles, one Markdown file per article per language (en, km)
 lib/
+  admin/           admin reads and actions, account rules, CSV import
   ai/              provider registry, transcription, objective summary, classification
   auth/            credentials, sign-in and sign-out, role routing, session checks
   i18n/            language config, language choice, message loading

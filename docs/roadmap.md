@@ -7,13 +7,13 @@ A general guide to the order of work. GitHub issues set the actual scope and ord
    - [x] Interface languages: English and Khmer interface text, Khmer font, language switch
    - [x] Database setup: dev and live Supabase, schemas and grants, every table in the data model with access rules, languages filled, database tests in CI, generated types, live migrations on merge
    - [x] Sign-in and roles: username sign-in, separate areas for students, teachers and admin, saved language setting
-   - [ ] Account management: admin creates schools, classes and accounts, assigns classes, resets passwords
+   - [x] Account management: admin creates schools, classes and accounts, assigns classes, resets passwords
    - [ ] Themes: format current app to have a user friendly default UI and added themes json to switch between.
-2. **Lessons:** The admin can enter lessons and objectives. Teachers can choose which lessons their class can access, and students can see them.
+2. **Lessons:** The admin can enter lessons and objectives. Teachers can choose which lessons their class can access, and students can see them. The block ends with an overhaul of the admin area.
 3. **Learning loop:** Students can work through a lesson with the AI tutor, one chat per objective, see each objective tick off, and finish with a wrap-up chat. Summaries of how each student did are saved.
 4. **Full lesson:** Lessons run as they will in class. Teachers can start the end-of-lesson quiz, which locks chats and is marked by AI. Students can speak instead of type, and the tutor adapts to their preferences.
 5. **Teacher dashboard:** Teachers can see their class's progress, summaries and quiz scores by objective.
 6. **Pilot ready:** The platform is ready for the first day of the pilot. Teachers can run research tests and questionnaires, consent and study groups are recorded, access is limited to school networks, and live services are on paid plans. Sign-ins end automatically each day, and auth rate limits allow a whole class to sign in at once.
 7. **Research analysis:** Student messages are classified each night, and research data can be exported without names. This can be built during the pilot, since messages are already stored.
 8. **Teacher Toolkit:** Teachers can access the toolkit containing information on cirriculum, how to run classes, how to support students and how to use the platfom. 
- 
+9. **Home school:** Families anywhere can use Ascend through a yearly donation to the charity. One family sign-in holds a profile for each child, with easy switching between them, and parental controls behind the parent's password. Whether it shares the database is decided when the block starts.
