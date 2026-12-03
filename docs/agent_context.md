@@ -12,4 +12,4 @@
 - Khmer message text is a draft until a native speaker checks it before the pilot.
 - The access token hook (`private.custom_access_token_hook`) is switched on per project in Authentication > Auth Hooks. Migrations don't carry that setting.
 - Dev has test accounts `test.student`, `test.teacher` and `test.admin`. Steven has the passwords.
-- Home school is planned (see product.md). Keep school-only behavior (network allowlist, daily sign-out, research) switchable per kind of school.
+- Home school is planned (roadmap block 9) and may get its own database, so add nothing for it until then. Build school-only behavior so it could later depend on the kind of school: the network allowlist, research, and the daily sign-out (a nightly job, not Supabase's project-wide session limit). Sketch so far: a family is a school, each child a class of one with a hidden sign-in that's easy to switch between, and the parent a teacher whose controls need their password.
