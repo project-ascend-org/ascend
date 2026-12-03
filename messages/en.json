@@ -30,10 +30,6 @@
     },
     "home": {
       "title": "Admin",
-      "schools": "Schools",
-      "classes": "Classes",
-      "students": "Students",
-      "teachers": "Teachers",
       "newAccount": "New account",
       "importAccounts": "Import accounts"
     },

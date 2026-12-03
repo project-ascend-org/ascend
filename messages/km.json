@@ -30,10 +30,6 @@
     },
     "home": {
       "title": "អ្នកគ្រប់គ្រង",
-      "schools": "សាលារៀន",
-      "classes": "ថ្នាក់រៀន",
-      "students": "សិស្ស",
-      "teachers": "គ្រូ",
       "newAccount": "គណនីថ្មី",
       "importAccounts": "នាំចូលគណនី"
     },

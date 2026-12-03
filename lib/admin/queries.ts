@@ -21,31 +21,6 @@ function must<Result extends { data: unknown; error: PostgrestError | null }>(
   return result.data;
 }
 
-export async function getCounts() {
-  const supabase = await createClient();
-  const count = (table: "schools" | "classes") =>
-    supabase.from(table).select("*", { count: "exact", head: true });
-  const countRole = (role: string) =>
-    supabase
-      .from("profiles")
-      .select("*", { count: "exact", head: true })
-      .eq("role", role);
-
-  const results = await Promise.all([
-    count("schools"),
-    count("classes"),
-    countRole("student"),
-    countRole("teacher"),
-  ]);
-  const [schools, classes, students, teachers] = results.map(
-    ({ count, error }) => {
-      if (error) throw new Error(`Admin query failed: ${error.code}`);
-      return count ?? 0;
-    },
-  );
-  return { schools, classes, students, teachers };
-}
-
 export async function listSchools() {
   const supabase = await createClient();
   const schools = must(
