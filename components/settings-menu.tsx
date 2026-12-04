@@ -1,9 +1,8 @@
 "use client";
 
 import { SettingsIcon } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
-import { Flag } from "@/components/flags";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,11 +10,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { setLocale } from "@/lib/i18n/actions";
-import { localeNames, locales } from "@/lib/i18n/config";
 import { setTheme } from "@/lib/theme/actions";
 
 export type ThemeChoice = {
@@ -38,7 +34,8 @@ function Swatch({ background, primary }: ThemeChoice) {
   );
 }
 
-// The language and theme menu in the header of every signed-in area.
+// The settings menu in the header of every signed-in area. The language is
+// set by the admin on each account, so it isn't here.
 export function SettingsMenu({
   theme,
   themes,
@@ -47,7 +44,6 @@ export function SettingsMenu({
   themes: ThemeChoice[];
 }) {
   const t = useTranslations();
-  const locale = useLocale();
   const [chosenTheme, setChosenTheme] = useState(theme);
   const [isPending, startTransition] = useTransition();
 
@@ -70,35 +66,15 @@ export function SettingsMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
-        <DropdownMenuLabel>{t("Settings.language")}</DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          value={locale}
-          onValueChange={(value) => startTransition(() => setLocale(value))}
-        >
-          {locales.map((value) => (
-            <DropdownMenuRadioItem key={value} value={value} lang={value}>
-              <Flag locale={value} />
-              {localeNames[value]}
+        <DropdownMenuLabel>{t("Settings.theme")}</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value={chosenTheme} onValueChange={chooseTheme}>
+          {themes.map((choice) => (
+            <DropdownMenuRadioItem key={choice.id} value={choice.id}>
+              <Swatch {...choice} />
+              {t(`Themes.${choice.id}`)}
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-        {themes.length > 1 && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuLabel>{t("Settings.theme")}</DropdownMenuLabel>
-            <DropdownMenuRadioGroup
-              value={chosenTheme}
-              onValueChange={chooseTheme}
-            >
-              {themes.map((choice) => (
-                <DropdownMenuRadioItem key={choice.id} value={choice.id}>
-                  <Swatch {...choice} />
-                  {t(`Themes.${choice.id}`)}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </>
-        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

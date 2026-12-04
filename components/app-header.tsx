@@ -34,7 +34,7 @@ export async function AppHeader() {
         </span>
       </Link>
       <div className="flex items-center gap-2">
-        <SettingsMenu theme={id} themes={choices} />
+        {choices.length > 1 && <SettingsMenu theme={id} themes={choices} />}
         <form action={signOut}>
           <Button type="submit" variant="outline" size="lg">
             <LogOutIcon />
