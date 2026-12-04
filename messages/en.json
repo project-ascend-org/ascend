@@ -4,7 +4,7 @@
   },
   "Auth": {
     "welcome": "Welcome",
-    "hint": "Sign in with the username and password you were given.",
+    "hint": "Sign in with your username and password.",
     "username": "Username",
     "password": "Password",
     "showPassword": "Show password",
