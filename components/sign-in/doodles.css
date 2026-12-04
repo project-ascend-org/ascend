@@ -1,0 +1,885 @@
+/* Hover animations for the sign-in drawings. Global, so every name starts
+   with "doodle". A drawing gets data-playing while its animation runs, so
+   each one plays to the end once per hover. Lengths are in drawing units,
+   not screen pixels. */
+
+.doodle {
+  overflow: visible;
+  pointer-events: auto;
+}
+
+/* Parts that turn or grow around their own middle. */
+.doodle-plane-fly,
+.doodle-rocket-flame,
+.doodle-atom-core,
+.doodle-cap-toss,
+.doodle-question-pop,
+.doodle-question-bang,
+.doodle-tumble,
+.doodle-spin,
+.doodle-twinkle,
+.doodle-flask-bubble,
+.doodle-chart-dot,
+.doodle-calc-key,
+.doodle-hourglass-flip,
+.doodle-dna-twist,
+.doodle-magnet,
+.doodle-magnifier-glint,
+.doodle-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Parts that turn around a point of the drawing. */
+.doodle-bulb-rays,
+.doodle-globe-turn,
+.doodle-atom-orbits,
+.doodle-book-page,
+.doodle-planet-tilt,
+.doodle-planet-moon,
+.doodle-compass-swing,
+.doodle-sprout-grow,
+.doodle-sprout-leaf-left,
+.doodle-sprout-leaf-right,
+.doodle-clock-minute,
+.doodle-clock-hour,
+.doodle-chart-line,
+.doodle-mountain-flag,
+.doodle-pencil-write {
+  transform-box: view-box;
+}
+
+.doodle-rocket-flame {
+  transform-origin: 50% 0;
+}
+.doodle-bulb-rays {
+  transform-origin: 24px 20px;
+}
+.doodle-globe-turn {
+  transform-origin: 24px 20px;
+}
+.doodle-atom-orbits {
+  transform-origin: 24px 24px;
+}
+.doodle-book-page {
+  transform-origin: 24px 0;
+}
+.doodle-planet-tilt,
+.doodle-planet-moon,
+.doodle-clock-minute,
+.doodle-clock-hour {
+  transform-origin: 24px 24px;
+}
+.doodle-compass-swing {
+  transform-origin: 12px 41px;
+}
+.doodle-sprout-grow {
+  transform-origin: 24px 44px;
+}
+.doodle-sprout-leaf-left {
+  transform-origin: 24px 32px;
+}
+.doodle-sprout-leaf-right {
+  transform-origin: 24px 26px;
+}
+.doodle-chart-line {
+  transform-origin: 11px 34px;
+}
+.doodle-mountain-flag {
+  transform-origin: 18px 9.5px;
+}
+.doodle-pencil-write {
+  transform-origin: 44px 24px;
+}
+.doodle-pencil-line,
+.doodle-note-line {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+
+/* Hidden until their drawing plays. */
+.doodle-bulb-glow,
+.doodle-pencil-line,
+.doodle-book-page,
+.doodle-question-bang,
+.doodle-planet-moon,
+.doodle-magnet-field {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodle[data-playing] {
+    & .doodle-plane-fly {
+      animation: doodle-plane-fly 1.8s ease-in-out;
+    }
+    & .doodle-plane-trail {
+      animation: doodle-march 1.8s linear;
+    }
+    & .doodle-rocket-launch {
+      animation: doodle-rocket-launch 1.8s ease-in-out;
+    }
+    & .doodle-rocket-flame {
+      animation: doodle-rocket-flame 1.8s linear;
+    }
+    & .doodle-bulb-glow {
+      animation: doodle-bulb-glow 1.6s ease-out;
+    }
+    & .doodle-bulb-rays {
+      animation: doodle-bulb-rays 1.6s ease-out;
+    }
+    & .doodle-globe-turn {
+      animation: doodle-globe-wobble 1.6s ease-in-out;
+    }
+    & .doodle-globe-meridian {
+      animation: doodle-globe-spin 1.6s ease-in-out;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    & .doodle-atom-orbits {
+      animation: doodle-half-turn 1.6s ease-in-out;
+    }
+    & .doodle-atom-core {
+      animation: doodle-pulse 1.6s ease-in-out;
+    }
+    & .doodle-pencil-write {
+      animation: doodle-pencil-write 2s ease-in-out;
+    }
+    & .doodle-pencil-line {
+      animation: doodle-pencil-line 2s ease-in-out;
+    }
+    & .doodle-book-page {
+      animation: doodle-book-page 1.4s ease-in-out;
+    }
+    & .doodle-flask-bubble {
+      animation: doodle-bubble-rise 1.4s ease-in backwards;
+      animation-delay: calc(var(--i) * 250ms);
+    }
+    & .doodle-flask-liquid {
+      animation: doodle-slosh 1.9s ease-in-out;
+    }
+    & .doodle-cap-toss {
+      animation: doodle-cap-toss 1.3s;
+    }
+    & .doodle-question-pop {
+      animation: doodle-pop 2s ease-in-out;
+    }
+    & .doodle-question-mark {
+      animation: doodle-swap-out 2s ease-in-out;
+    }
+    & .doodle-question-bang {
+      animation: doodle-swap-in 2s ease-in-out;
+    }
+    & .doodle-tumble {
+      animation: doodle-tumble 1.2s ease-in-out;
+    }
+    & .doodle-spin {
+      animation: doodle-spin 1.2s ease-in-out;
+    }
+    & .doodle-magnifier-search {
+      animation: doodle-search 1.4s ease-in-out;
+    }
+    & .doodle-magnifier-glint {
+      animation: doodle-pulse 1.4s ease-in-out;
+    }
+    & .doodle-planet-tilt {
+      animation: doodle-planet-tilt 1.8s ease-in-out;
+    }
+    & .doodle-planet-moon {
+      animation: doodle-moon-orbit 1.8s ease-in-out;
+    }
+    & .doodle-compass-swing {
+      animation: doodle-compass-swing 1.6s ease-in-out;
+    }
+    & .doodle-compass-arc {
+      animation: doodle-march 1.6s linear;
+    }
+    & .doodle-ruler-slide {
+      animation: doodle-ruler-slide 1.4s ease-in-out;
+    }
+    & .doodle-ruler-tick {
+      animation: doodle-highlight 0.5s ease-in-out backwards;
+      animation-delay: calc(var(--i) * 120ms);
+    }
+    & .doodle-dna-twist {
+      animation: doodle-twist 1.6s ease-in-out;
+    }
+    & .doodle-sprout-grow {
+      animation: doodle-sprout-grow 1.6s ease-in-out;
+    }
+    & .doodle-sprout-leaf-left {
+      animation: doodle-leaf-left 1.6s ease-in-out;
+    }
+    & .doodle-sprout-leaf-right {
+      animation: doodle-leaf-right 1.6s ease-in-out;
+    }
+    & .doodle-clock-minute {
+      animation: doodle-turn-twice 1.6s ease-in-out;
+    }
+    & .doodle-clock-hour {
+      animation: doodle-turn 1.6s ease-in-out;
+    }
+    & .doodle-chart-line {
+      animation: doodle-grow 0.7s ease-out;
+    }
+    & .doodle-chart-dot {
+      animation: doodle-dot-pop 0.5s ease-out backwards;
+      animation-delay: calc(200ms + var(--i) * 180ms);
+    }
+    & .doodle-calc-key {
+      animation: doodle-key-press 0.4s ease-in-out backwards;
+      animation-delay: calc(var(--i) * 90ms);
+    }
+    & .doodle-mountain-flag {
+      animation: doodle-flag-wave 1.4s ease-in-out;
+    }
+    & .doodle-note-line {
+      animation: doodle-write-line 0.45s ease-out backwards;
+      animation-delay: calc(var(--i) * 300ms);
+    }
+    & .doodle-abacus-bead {
+      animation: doodle-bead-slide 1.6s ease-in-out backwards;
+      animation-delay: calc(var(--i) * 200ms);
+    }
+    & .doodle-chat-dot {
+      animation: doodle-typing 0.5s ease-in-out 2 backwards;
+      animation-delay: calc(var(--i) * 150ms);
+    }
+    & .doodle-hourglass-flip {
+      animation: doodle-hourglass-flip 1.8s ease-in-out;
+    }
+    & .doodle-magnet {
+      animation: doodle-wiggle 1.4s ease-in-out;
+    }
+    & .doodle-magnet-field {
+      animation: doodle-field 1.4s ease-out backwards;
+      animation-delay: calc(var(--i) * 250ms);
+    }
+    & .doodle-twinkle {
+      animation: doodle-twinkle 0.9s ease-in-out;
+    }
+    & .doodle-hop {
+      animation: doodle-hop 0.9s ease-in-out;
+    }
+    & .doodle-pulse {
+      animation: doodle-pulse 0.8s ease-in-out;
+    }
+  }
+}
+
+@keyframes doodle-plane-fly {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  35% {
+    transform: translate(40px, -36px) rotate(-8deg) scale(0.8);
+    opacity: 0;
+  }
+  36% {
+    transform: translate(-60px, 38px) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes doodle-march {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes doodle-rocket-launch {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  6% {
+    transform: translateX(-1px);
+  }
+  12% {
+    transform: translateX(1px);
+  }
+  18% {
+    transform: translateX(-1px);
+  }
+  24% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  55% {
+    transform: translateY(-70px);
+    opacity: 0;
+  }
+  56% {
+    transform: translateY(50px);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  70% {
+    opacity: 1;
+  }
+}
+
+@keyframes doodle-rocket-flame {
+  0%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: scaleY(1.4);
+  }
+  16% {
+    transform: scaleY(1.1);
+  }
+  24% {
+    transform: scaleY(1.8);
+  }
+  55% {
+    transform: scaleY(1.6);
+  }
+}
+
+@keyframes doodle-bulb-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  18% {
+    opacity: 0.1;
+  }
+  26%,
+  75% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes doodle-bulb-rays {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(0.7);
+  }
+  30% {
+    transform: scale(1.3);
+  }
+  45% {
+    transform: scale(1);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes doodle-globe-wobble {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  70% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes doodle-globe-spin {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: scaleX(0.05);
+  }
+  50% {
+    transform: scaleX(1);
+  }
+  75% {
+    transform: scaleX(2.3);
+  }
+}
+
+@keyframes doodle-half-turn {
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes doodle-pulse {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.6);
+  }
+}
+
+@keyframes doodle-pencil-write {
+  0%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translate(-16px, 8px) rotate(30deg);
+  }
+  25% {
+    transform: translate(-11px, 12px) rotate(30deg);
+  }
+  35% {
+    transform: translate(-6px, 8px) rotate(30deg);
+  }
+  45% {
+    transform: translate(-1px, 12px) rotate(30deg);
+  }
+  55% {
+    transform: translate(4px, 8px) rotate(30deg);
+  }
+  65% {
+    transform: translate(9px, 12px) rotate(30deg);
+  }
+  75% {
+    transform: translate(11px, 10px) rotate(30deg);
+  }
+}
+
+@keyframes doodle-pencil-line {
+  0%,
+  15% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  75%,
+  90% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes doodle-book-page {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  80% {
+    transform: scaleX(-1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(-1);
+    opacity: 0;
+  }
+}
+
+@keyframes doodle-bubble-rise {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  70% {
+    transform: translate(var(--dx), -27px);
+    opacity: 0;
+  }
+  71% {
+    transform: none;
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes doodle-slosh {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translate(-1px, -1px);
+  }
+  50% {
+    transform: translate(1px, 0.5px);
+  }
+  75% {
+    transform: translate(-0.5px, -0.5px);
+  }
+}
+
+@keyframes doodle-cap-toss {
+  0% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(-28px) rotate(-180deg);
+    animation-timing-function: ease-in;
+  }
+  85% {
+    transform: rotate(-360deg);
+  }
+  92% {
+    transform: translateY(-2px) rotate(-360deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes doodle-pop {
+  0%,
+  100% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.12);
+  }
+  24% {
+    transform: none;
+  }
+}
+
+@keyframes doodle-swap-out {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  15%,
+  85% {
+    opacity: 0;
+  }
+}
+
+@keyframes doodle-swap-in {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.4);
+  }
+  20%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes doodle-tumble {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-6px) rotate(180deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes doodle-spin {
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes doodle-search {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translate(-3px, -3px) rotate(-6deg);
+  }
+  40% {
+    transform: translate(3px, -4px);
+  }
+  60% {
+    transform: translate(4px, 2px) rotate(6deg);
+  }
+  80% {
+    transform: translate(-2px, 3px);
+  }
+}
+
+@keyframes doodle-planet-tilt {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: rotate(-16deg);
+  }
+  70% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes doodle-moon-orbit {
+  0% {
+    transform: none;
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes doodle-compass-swing {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: rotate(-22deg);
+  }
+  70% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes doodle-ruler-slide {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes doodle-highlight {
+  50% {
+    stroke: var(--doodle-accent);
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes doodle-twist {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: scaleX(-1);
+  }
+  50% {
+    transform: none;
+  }
+  75% {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes doodle-sprout-grow {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: scale(0.9, 0.7);
+  }
+  55% {
+    transform: scale(1.05, 1.15);
+  }
+  80% {
+    transform: none;
+  }
+}
+
+@keyframes doodle-leaf-left {
+  0%,
+  100% {
+    transform: none;
+  }
+  55% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes doodle-leaf-right {
+  0%,
+  100% {
+    transform: none;
+  }
+  55% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes doodle-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes doodle-turn-twice {
+  to {
+    transform: rotate(720deg);
+  }
+}
+
+@keyframes doodle-grow {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes doodle-dot-pop {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.5);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes doodle-key-press {
+  50% {
+    fill: var(--doodle-accent);
+    transform: scale(1.5);
+  }
+}
+
+@keyframes doodle-flag-wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scaleX(0.75) skewY(8deg);
+  }
+  40% {
+    transform: skewY(-6deg);
+  }
+  60% {
+    transform: scaleX(0.85) skewY(6deg);
+  }
+  80% {
+    transform: skewY(-3deg);
+  }
+}
+
+@keyframes doodle-write-line {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes doodle-bead-slide {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  70% {
+    transform: translateX(var(--dx));
+  }
+}
+
+@keyframes doodle-typing {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes doodle-hourglass-flip {
+  0% {
+    transform: none;
+  }
+  30%,
+  60% {
+    transform: rotate(180deg);
+  }
+  90%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes doodle-wiggle {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes doodle-field {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes doodle-twinkle {
+  50% {
+    transform: rotate(45deg) scale(1.5);
+  }
+  100% {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes doodle-hop {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-5px);
+  }
+  55% {
+    transform: none;
+  }
+  75% {
+    transform: translateY(-2px);
+  }
+}
