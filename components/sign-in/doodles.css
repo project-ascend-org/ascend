@@ -1,7 +1,11 @@
 /* Hover animations for the sign-in drawings. Global, so every name starts
    with "doodle". A drawing gets data-playing while its animation runs, so
    each one plays to the end once per hover. Lengths are in drawing units,
-   not screen pixels. */
+   not screen pixels.
+
+   Never scale a part to zero or close to it. Lines keep their screen width
+   at any scale, and Chrome can freeze working that out for a part squashed
+   to nothing. To draw a line, uncover it with doodle-draw instead. */
 
 .doodle {
   overflow: visible;
@@ -43,7 +47,6 @@
 .doodle-sprout-leaf-right,
 .doodle-clock-minute,
 .doodle-clock-hour,
-.doodle-chart-line,
 .doodle-mountain-flag,
 .doodle-pencil-write {
   transform-box: view-box;
@@ -82,19 +85,11 @@
 .doodle-sprout-leaf-right {
   transform-origin: 24px 26px;
 }
-.doodle-chart-line {
-  transform-origin: 11px 34px;
-}
 .doodle-mountain-flag {
   transform-origin: 18px 9.5px;
 }
 .doodle-pencil-write {
   transform-origin: 44px 24px;
-}
-.doodle-pencil-line,
-.doodle-note-line {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
 }
 
 /* Hidden until their drawing plays. */
@@ -142,10 +137,10 @@
       animation: doodle-pulse 1.6s ease-in-out;
     }
     & .doodle-pencil-write {
-      animation: doodle-pencil-write 2s ease-in-out;
+      animation: doodle-pencil-write 2s linear;
     }
     & .doodle-pencil-line {
-      animation: doodle-pencil-line 2s ease-in-out;
+      animation: doodle-pencil-line 2s linear;
     }
     & .doodle-book-page {
       animation: doodle-book-page 1.4s ease-in-out;
@@ -219,7 +214,7 @@
       animation: doodle-turn 1.6s ease-in-out;
     }
     & .doodle-chart-line {
-      animation: doodle-grow 0.7s ease-out;
+      animation: doodle-draw 0.7s ease-out;
     }
     & .doodle-chart-dot {
       animation: doodle-dot-pop 0.5s ease-out backwards;
@@ -233,7 +228,7 @@
       animation: doodle-flag-wave 1.4s ease-in-out;
     }
     & .doodle-note-line {
-      animation: doodle-write-line 0.45s ease-out backwards;
+      animation: doodle-draw 0.45s ease-out backwards;
       animation-delay: calc(var(--i) * 300ms);
     }
     & .doodle-abacus-bead {
@@ -427,55 +422,102 @@
   }
 }
 
+/* From 15% to 75% the tip follows the pencil line, point by point, at the
+   speed doodle-pencil-line uncovers it. */
 @keyframes doodle-pencil-write {
   0%,
   100% {
     transform: none;
+    animation-timing-function: ease-in-out;
   }
   15% {
-    transform: translate(-16px, 8px) rotate(30deg);
+    transform: translate(-16px, 10px) rotate(30deg);
+  }
+  20% {
+    transform: translate(-13.75px, 8.88px) rotate(30deg);
   }
   25% {
-    transform: translate(-11px, 12px) rotate(30deg);
+    transform: translate(-11.5px, 10px) rotate(30deg);
+  }
+  30% {
+    transform: translate(-9.25px, 11.13px) rotate(30deg);
   }
   35% {
-    transform: translate(-6px, 8px) rotate(30deg);
+    transform: translate(-7px, 10px) rotate(30deg);
+  }
+  40% {
+    transform: translate(-4.75px, 8.88px) rotate(30deg);
   }
   45% {
-    transform: translate(-1px, 12px) rotate(30deg);
+    transform: translate(-2.5px, 10px) rotate(30deg);
+  }
+  50% {
+    transform: translate(-0.25px, 11.13px) rotate(30deg);
   }
   55% {
-    transform: translate(4px, 8px) rotate(30deg);
+    transform: translate(2px, 10px) rotate(30deg);
+  }
+  60% {
+    transform: translate(4.25px, 8.88px) rotate(30deg);
   }
   65% {
-    transform: translate(9px, 12px) rotate(30deg);
+    transform: translate(6.5px, 10px) rotate(30deg);
+  }
+  70% {
+    transform: translate(8.75px, 11.13px) rotate(30deg);
   }
   75% {
     transform: translate(11px, 10px) rotate(30deg);
+    animation-timing-function: ease-in-out;
   }
 }
 
 @keyframes doodle-pencil-line {
   0%,
   15% {
-    transform: scaleX(0);
+    clip-path: inset(-50% 100% -50% -5%);
     opacity: 1;
   }
-  75%,
+  75% {
+    clip-path: inset(-50% 0 -50% -5%);
+    opacity: 1;
+  }
+  76%,
   90% {
-    transform: none;
+    clip-path: inset(-50% -5% -50% -5%);
     opacity: 1;
   }
   100% {
-    transform: none;
+    clip-path: inset(-50% -5% -50% -5%);
     opacity: 0;
   }
 }
 
+/* Uncovers a line from left to right, as if it is being drawn. */
+@keyframes doodle-draw {
+  from {
+    clip-path: inset(-50% 100% -50% -5%);
+  }
+  to {
+    clip-path: inset(-50% -5% -50% -5%);
+  }
+}
+
+/* The page jumps across the middle of the turn so it is never squashed to
+   nothing. */
 @keyframes doodle-book-page {
   0% {
     transform: none;
     opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  40% {
+    transform: scaleX(0.1);
+    animation-timing-function: steps(1, end);
+  }
+  41% {
+    transform: scaleX(-0.1);
+    animation-timing-function: ease-out;
   }
   80% {
     transform: scaleX(-1);
@@ -741,15 +783,10 @@
   }
 }
 
-@keyframes doodle-grow {
-  from {
-    transform: scale(0);
-  }
-}
-
 @keyframes doodle-dot-pop {
   0% {
-    transform: scale(0);
+    transform: scale(0.3);
+    opacity: 0;
   }
   60% {
     transform: scale(1.5);
@@ -782,12 +819,6 @@
   }
   80% {
     transform: skewY(-3deg);
-  }
-}
-
-@keyframes doodle-write-line {
-  from {
-    transform: scaleX(0);
   }
 }
 
