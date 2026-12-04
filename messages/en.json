@@ -3,9 +3,12 @@
     "title": "Ascend"
   },
   "Auth": {
-    "title": "Sign in",
+    "welcome": "Welcome",
+    "hint": "Sign in with the username and password you were given.",
     "username": "Username",
     "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "errors": {
