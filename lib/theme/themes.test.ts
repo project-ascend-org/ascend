@@ -1,13 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
-import file from "./themes.json";
-import {
-  defaultTheme,
-  resolveTheme,
-  themes,
-  themesSchema,
-  type ColorName,
-} from "./themes";
+import { defaultTheme, resolveTheme, themes, type ColorName } from "./themes";
 
 // WCAG relative luminance of a #rrggbb color.
 function luminance(hex: string) {
@@ -41,10 +34,6 @@ const textPairs: [ColorName, ColorName][] = [
 ];
 
 describe("themes.json", () => {
-  it("is valid, with a default open to every role", () => {
-    expect(themesSchema.safeParse(file).error).toBeUndefined();
-  });
-
   it("names every theme in the message files", () => {
     for (const id of Object.keys(themes)) {
       expect(en.Themes, id).toHaveProperty(id);

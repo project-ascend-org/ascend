@@ -51,7 +51,7 @@ const themeSchema = z.object({
 
 export type Theme = z.infer<typeof themeSchema>;
 
-export const themesSchema = z
+const themesSchema = z
   .object({
     default: z.string(),
     themes: z.record(z.string().regex(/^[a-z][a-z0-9-]*$/), themeSchema),
