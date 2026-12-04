@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { Flag } from "@/components/flags";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -27,6 +28,7 @@ import { accountRoles, type AccountRole } from "@/lib/admin/accounts";
 import type { FormState } from "@/lib/admin/form-state";
 import type { ClassOption } from "@/lib/admin/queries";
 import { localeNames, locales, type Locale } from "@/lib/i18n/config";
+import { defaultTheme, isThemeFor, themesFor } from "@/lib/theme/themes";
 import { FieldMessage, FormMessage } from "./form-message";
 import { useAdminForm } from "./use-admin-form";
 
@@ -38,6 +40,7 @@ export type AccountFormValues = {
   classIds: string[];
   examplePreferences: string;
   deliveryPreferences: string;
+  theme: string;
 };
 
 function bySchool(classes: ClassOption[]) {
@@ -65,12 +68,16 @@ export function AccountForm({
   account?: AccountFormValues;
 }) {
   const t = useTranslations("Admin");
+  const tThemes = useTranslations("Themes");
   const { state, pending, formProps } = useAdminForm(action, {});
   const [role, setRole] = useState<AccountRole>(account?.role ?? "student");
   const [languageId, setLanguageId] = useState<Locale>(
     account?.languageId ?? "km",
   );
   const [classIds, setClassIds] = useState(account?.classIds ?? []);
+  const [theme, setTheme] = useState(account?.theme ?? defaultTheme);
+  // A theme the new role can't use falls back to the default.
+  const chosenTheme = isThemeFor(theme, role) ? theme : defaultTheme;
   const chosenClassIds = role === "student" ? classIds.slice(0, 1) : classIds;
   const schools = bySchool(classes);
   const invalid = (field: string) => !!state.fieldErrors?.[field] || undefined;
@@ -163,6 +170,7 @@ export function AccountForm({
             <SelectContent>
               {locales.map((value) => (
                 <SelectItem key={value} value={value} lang={value}>
+                  <Flag locale={value} />
                   {localeNames[value]}
                 </SelectItem>
               ))}
@@ -171,6 +179,26 @@ export function AccountForm({
           <input type="hidden" name="languageId" value={languageId} />
           <FieldMessage state={state} field="languageId" />
         </Field>
+
+        {account && (
+          <Field data-invalid={invalid("theme")}>
+            <FieldLabel htmlFor="theme">{t("accountForm.theme")}</FieldLabel>
+            <Select value={chosenTheme} onValueChange={setTheme}>
+              <SelectTrigger id="theme" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {themesFor(role).map((value) => (
+                  <SelectItem key={value} value={value}>
+                    {tThemes(value)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <input type="hidden" name="theme" value={chosenTheme} />
+            <FieldMessage state={state} field="theme" />
+          </Field>
+        )}
 
         {chosenClassIds.map((classId) => (
           <input key={classId} type="hidden" name="classIds" value={classId} />

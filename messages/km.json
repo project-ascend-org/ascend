@@ -24,6 +24,15 @@
   "LanguageSwitcher": {
     "label": "ភាសា"
   },
+  "Settings": {
+    "label": "ការកំណត់",
+    "language": "ភាសា",
+    "theme": "រូបរាង"
+  },
+  "Themes": {
+    "light": "ភ្លឺ",
+    "dark": "ងងឹត"
+  },
   "Admin": {
     "nav": {
       "label": "ម៉ឺនុយអ្នកគ្រប់គ្រង",
@@ -55,7 +64,8 @@
       "languageId": "សូមជ្រើសរើសភាសា។",
       "classIds": "សូមជ្រើសរើសថ្នាក់តែមួយគត់សម្រាប់សិស្ស។",
       "examplePreferences": "សូមសរសេរតិចជាង ១០០០ តួ។",
-      "deliveryPreferences": "សូមសរសេរតិចជាង ១០០០ តួ។"
+      "deliveryPreferences": "សូមសរសេរតិចជាង ១០០០ តួ។",
+      "theme": "សូមជ្រើសរើសរូបរាង។"
     },
     "schools": {
       "title": "សាលារៀន",
@@ -122,7 +132,6 @@
       "examplePreferences": "ចំណូលចិត្តលើឧទាហរណ៍",
       "deliveryPreferences": "ចំណូលចិត្តលើរបៀបពន្យល់",
       "theme": "រូបរាង",
-      "defaultTheme": "លំនាំដើម",
       "created": "កាលបរិច្ឆេទបង្កើត",
       "create": "បង្កើតគណនី"
     },

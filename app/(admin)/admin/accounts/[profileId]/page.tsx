@@ -12,6 +12,7 @@ import {
 import { getAccount, listClassOptions } from "@/lib/admin/queries";
 import { requireRole } from "@/lib/auth/session";
 import { defaultLocale, isLocale } from "@/lib/i18n/config";
+import { resolveTheme } from "@/lib/theme/themes";
 
 // Reads the session, so the page waits for the request.
 export const instant = false;
@@ -51,9 +52,6 @@ export default async function AccountPage({
             timeZone: "Asia/Phnom_Penh",
           })}
         </dd>
-        {/* Themes arrive in the next slice, which makes this a choice. */}
-        <dt className="text-muted-foreground">{t("accountForm.theme")}</dt>
-        <dd>{account.theme ?? t("accountForm.defaultTheme")}</dd>
       </dl>
 
       <section className="flex flex-col gap-4">
@@ -71,6 +69,7 @@ export default async function AccountPage({
             classIds: account.profile_classes.map(({ class_id }) => class_id),
             examplePreferences: account.example_preferences ?? "",
             deliveryPreferences: account.delivery_preferences ?? "",
+            theme: resolveTheme(account.theme, account.role),
           }}
         />
       </section>

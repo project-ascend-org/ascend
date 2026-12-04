@@ -1,0 +1,59 @@
+{
+  "default": "light",
+  "themes": {
+    "light": {
+      "roles": ["student", "teacher", "admin"],
+      "dark": false,
+      "fonts": { "heading": "lexend", "body": "lexend" },
+      "radius": "0.75rem",
+      "colors": {
+        "background": "#f6f9fa",
+        "foreground": "#1a2527",
+        "card": "#ffffff",
+        "card-foreground": "#1a2527",
+        "popover": "#ffffff",
+        "popover-foreground": "#1a2527",
+        "primary": "#1b607a",
+        "primary-foreground": "#ffffff",
+        "secondary": "#e6f0f3",
+        "secondary-foreground": "#1a2527",
+        "muted": "#edf2f4",
+        "muted-foreground": "#55676b",
+        "accent": "#e6f0f3",
+        "accent-foreground": "#1a2527",
+        "destructive": "#b42318",
+        "border": "#d5dfe2",
+        "input": "#c3d0d4",
+        "ring": "#1b607a",
+        "highlight": "#879d3f"
+      }
+    },
+    "dark": {
+      "roles": ["student", "teacher", "admin"],
+      "dark": true,
+      "fonts": { "heading": "lexend", "body": "lexend" },
+      "radius": "0.75rem",
+      "colors": {
+        "background": "#1a2527",
+        "foreground": "#eef3f4",
+        "card": "#212e31",
+        "card-foreground": "#eef3f4",
+        "popover": "#212e31",
+        "popover-foreground": "#eef3f4",
+        "primary": "#75b4d3",
+        "primary-foreground": "#1a2527",
+        "secondary": "#2a3a3e",
+        "secondary-foreground": "#eef3f4",
+        "muted": "#2a3a3e",
+        "muted-foreground": "#a5b5b9",
+        "accent": "#2a3a3e",
+        "accent-foreground": "#eef3f4",
+        "destructive": "#f97066",
+        "border": "#33464a",
+        "input": "#3e5357",
+        "ring": "#75b4d3",
+        "highlight": "#a6c158"
+      }
+    }
+  }
+}

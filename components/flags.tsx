@@ -50,7 +50,9 @@ export function Flag({ locale }: { locale: Locale }) {
     <svg
       viewBox="0 0 60 30"
       preserveAspectRatio="xMidYMid slice"
-      className="ring-foreground/15 h-3.5 w-5 shrink-0 rounded-[2px] ring-1"
+      // A fixed size, as menus resize icons that have no size class.
+      style={{ width: 20, height: 14 }}
+      className="ring-foreground/15 shrink-0 rounded-[2px] ring-1"
       aria-hidden
     >
       <Drawing />

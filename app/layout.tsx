@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Lexend, Noto_Sans_Khmer } from "next/font/google";
+import { Geist_Mono, Noto_Sans_Khmer } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
+import { themeCss } from "@/lib/theme/css";
+import { getCurrentTheme } from "@/lib/theme/current";
+import { fontVariables } from "@/lib/theme/fonts";
 import "./globals.css";
-
-const lexend = Lexend({
-  variable: "--font-lexend",
-  subsets: ["latin"],
-});
 
 const notoSansKhmer = Noto_Sans_Khmer({
   variable: "--font-khmer",
@@ -19,7 +17,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// The language comes from the request, so every page waits for it.
+const css = themeCss();
+
+// The language and theme come from the request, so every page waits for them.
 export const instant = false;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,12 +29,18 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const locale = await getLocale();
+  const { id, theme } = await getCurrentTheme();
 
   return (
     <html
       lang={locale}
-      className={`${lexend.variable} ${notoSansKhmer.variable} ${geistMono.variable} h-full antialiased`}
+      data-theme={id}
+      className={`${fontVariables} ${notoSansKhmer.variable} ${geistMono.variable} h-full antialiased ${theme.dark ? "dark" : ""}`}
     >
+      <head>
+        {/* Built from themes.json, which only allows hex colors and rem sizes. */}
+        <style dangerouslySetInnerHTML={{ __html: css }} />
+      </head>
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>

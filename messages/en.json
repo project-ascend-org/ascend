@@ -24,6 +24,15 @@
   "LanguageSwitcher": {
     "label": "Language"
   },
+  "Settings": {
+    "label": "Settings",
+    "language": "Language",
+    "theme": "Theme"
+  },
+  "Themes": {
+    "light": "Light",
+    "dark": "Dark"
+  },
   "Admin": {
     "nav": {
       "label": "Admin menu",
@@ -55,7 +64,8 @@
       "languageId": "Choose a language.",
       "classIds": "Choose exactly one class for a student.",
       "examplePreferences": "Keep this under 1,000 characters.",
-      "deliveryPreferences": "Keep this under 1,000 characters."
+      "deliveryPreferences": "Keep this under 1,000 characters.",
+      "theme": "Choose a theme."
     },
     "schools": {
       "title": "Schools",
@@ -122,7 +132,6 @@
       "examplePreferences": "Example preferences",
       "deliveryPreferences": "Delivery preferences",
       "theme": "Theme",
-      "defaultTheme": "Default",
       "created": "Created",
       "create": "Create account"
     },
