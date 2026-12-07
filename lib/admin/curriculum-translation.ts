@@ -46,6 +46,10 @@ export type TranslationTarget = {
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
+// The prompt names languages in English, such as Khmer for km, which models
+// follow best.
+const englishNames = new Intl.DisplayNames(["en"], { type: "language" });
+
 async function targetLanguages(supabase: Supabase) {
   const { data, error } = await supabase
     .from("languages")
@@ -201,7 +205,7 @@ export async function translateGroup(
     });
     const translated = await translateItems({
       model,
-      language: `${language.name} (${language.language_id})`,
+      language: englishNames.of(language.language_id) ?? language.name,
       context,
       items,
     });

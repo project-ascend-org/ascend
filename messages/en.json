@@ -107,7 +107,8 @@
       "classCount": "Classes",
       "empty": "No schools yet.",
       "description": "Schools and their classes. Open a school to add classes.",
-      "emptyDescription": "Add your first school, then its classes and accounts."
+      "emptyDescription": "Add your first school, then its classes and accounts.",
+      "allClasses": "All classes"
     },
     "school": {
       "classes": "Classes",
@@ -441,6 +442,13 @@
         "duplicateLesson": "Line {line}: the lesson “{value}” is already in that module. Use Replace to update it.",
         "outsideScope": "Line {line}: “{value}” isn't in the part being replaced."
       }
+    },
+    "classes": {
+      "title": "Classes",
+      "description": "Every class in every school. Add classes from a school's page.",
+      "school": "School",
+      "empty": "No classes yet.",
+      "emptyDescription": "Open a school to add its classes."
     }
   },
   "UI": {

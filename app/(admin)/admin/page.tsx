@@ -35,7 +35,7 @@ export default async function AdminPage() {
 
   const stats = [
     { key: "schools", icon: SchoolIcon, href: "/admin/schools" },
-    { key: "classes", icon: PresentationIcon, href: "/admin/schools" },
+    { key: "classes", icon: PresentationIcon, href: "/admin/classes" },
     {
       key: "students",
       icon: GraduationCapIcon,

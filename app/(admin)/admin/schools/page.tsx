@@ -1,4 +1,4 @@
-import { PlusIcon, SchoolIcon } from "lucide-react";
+import { PlusIcon, PresentationIcon, SchoolIcon } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { FormDialog } from "@/components/admin/form-dialog";
@@ -52,7 +52,17 @@ export default async function SchoolsPage() {
       <PageHeader
         title={t("title")}
         description={t("description")}
-        actions={addSchool}
+        actions={
+          <>
+            <Button asChild variant="outline" size="lg">
+              <Link href="/admin/classes">
+                <PresentationIcon />
+                {t("allClasses")}
+              </Link>
+            </Button>
+            {addSchool}
+          </>
+        }
       />
       {schools.length === 0 ? (
         <Empty className="border">

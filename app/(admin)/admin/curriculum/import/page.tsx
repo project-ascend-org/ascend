@@ -34,7 +34,7 @@ import { requireRole } from "@/lib/auth/session";
 export const instant = false;
 
 // Excel needs the byte order mark to read the file as UTF-8.
-const templateHref = `data:text/csv;charset=utf-8,${encodeURIComponent(`﻿${template}`)}`;
+const templateHref = `data:text/csv;charset=utf-8,${encodeURIComponent(`\uFEFF${template}`)}`;
 
 export default async function CurriculumImportPage({
   searchParams,
@@ -74,14 +74,6 @@ export default async function CurriculumImportPage({
         title={t("title")}
         description={t("description")}
         crumbs={[{ label: t("back"), href: "/admin/curriculum" }]}
-        actions={
-          <Button asChild variant="outline" size="lg">
-            <a href={templateHref} download="ascend-curriculum.csv">
-              <DownloadIcon />
-              {t("template")}
-            </a>
-          </Button>
-        }
       />
 
       <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
@@ -90,7 +82,15 @@ export default async function CurriculumImportPage({
             <CardTitle>{t("uploadTitle")}</CardTitle>
             <CardDescription>
               <ol className="ml-4 flex list-decimal flex-col gap-1.5">
-                <li>{t("steps.template")}</li>
+                <li className="flex flex-col items-start gap-2">
+                  {t("steps.template")}
+                  <Button asChild variant="outline">
+                    <a href={templateHref} download="ascend-curriculum.csv">
+                      <DownloadIcon />
+                      {t("template")}
+                    </a>
+                  </Button>
+                </li>
                 <li>{t("steps.rows")}</li>
                 <li>{t("steps.save")}</li>
                 <li>{t("steps.check")}</li>

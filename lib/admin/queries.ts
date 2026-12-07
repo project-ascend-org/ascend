@@ -84,6 +84,39 @@ export async function getClass(classId: string) {
   };
 }
 
+// Every class with its school and how many teachers and students it has,
+// sorted by school, grade and name.
+export async function listClasses() {
+  const supabase = await createClient();
+  const classes = must(
+    await supabase
+      .from("classes")
+      .select(
+        "class_id, name, grade, schools(school_id, name), profile_classes(profiles(role))",
+      ),
+  );
+  const count = (
+    members: { profiles: { role: string } }[],
+    role: "teacher" | "student",
+  ) => members.filter(({ profiles }) => profiles.role === role).length;
+  return classes
+    .map(({ class_id, name, grade, schools, profile_classes }) => ({
+      classId: class_id,
+      name,
+      grade,
+      schoolId: schools.school_id,
+      schoolName: schools.name,
+      teacherCount: count(profile_classes, "teacher"),
+      studentCount: count(profile_classes, "student"),
+    }))
+    .sort(
+      (a, b) =>
+        a.schoolName.localeCompare(b.schoolName) ||
+        a.grade - b.grade ||
+        a.name.localeCompare(b.name),
+    );
+}
+
 export type ClassOption = {
   classId: string;
   className: string;
