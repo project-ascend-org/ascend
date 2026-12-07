@@ -264,6 +264,7 @@ export type Database = {
           language_id: string;
           lesson_id: string;
           name: string;
+          updated_at: string;
         };
         ComputedFields: never;
         Insert: {
@@ -271,12 +272,14 @@ export type Database = {
           language_id: string;
           lesson_id: string;
           name: string;
+          updated_at?: string;
         };
         Update: {
           description?: string | null;
           language_id?: string;
           lesson_id?: string;
           name?: string;
+          updated_at?: string;
         };
         Relationships: [
           {
@@ -334,6 +337,7 @@ export type Database = {
           language_id: string;
           module_id: string;
           name: string;
+          updated_at: string;
         };
         ComputedFields: never;
         Insert: {
@@ -341,12 +345,14 @@ export type Database = {
           language_id: string;
           module_id: string;
           name: string;
+          updated_at?: string;
         };
         Update: {
           description?: string | null;
           language_id?: string;
           module_id?: string;
           name?: string;
+          updated_at?: string;
         };
         Relationships: [
           {
@@ -463,6 +469,7 @@ export type Database = {
           question: string | null;
           statement: string;
           success_criteria: NonNullable<Json>;
+          updated_at: string;
         };
         ComputedFields: never;
         Insert: {
@@ -474,6 +481,7 @@ export type Database = {
           question?: string | null;
           statement: string;
           success_criteria: NonNullable<Json>;
+          updated_at?: string;
         };
         Update: {
           common_mistakes?: Json | null;
@@ -484,6 +492,7 @@ export type Database = {
           question?: string | null;
           statement?: string;
           success_criteria?: NonNullable<Json>;
+          updated_at?: string;
         };
         Relationships: [
           {
@@ -706,17 +715,20 @@ export type Database = {
           language_id: string;
           name: string;
           subject_id: string;
+          updated_at: string;
         };
         ComputedFields: never;
         Insert: {
           language_id: string;
           name: string;
           subject_id: string;
+          updated_at?: string;
         };
         Update: {
           language_id?: string;
           name?: string;
           subject_id?: string;
+          updated_at?: string;
         };
         Relationships: [
           {
@@ -738,15 +750,21 @@ export type Database = {
       subjects: {
         Row: {
           created_at: string;
+          deleted_at: string | null;
+          position: number;
           subject_id: string;
         };
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          deleted_at?: string | null;
+          position?: number;
           subject_id?: string;
         };
         Update: {
           created_at?: string;
+          deleted_at?: string | null;
+          position?: number;
           subject_id?: string;
         };
         Relationships: [];
@@ -756,7 +774,20 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      apply_curriculum_import: { Args: { changes: Json }; Returns: undefined };
+      reorder_curriculum: {
+        Args: { ids: string[]; kind: string };
+        Returns: undefined;
+      };
+      stale_curriculum_translations: {
+        Args: never;
+        Returns: {
+          item_id: string;
+          kind: string;
+          language_id: string;
+          lesson_id: string;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;
