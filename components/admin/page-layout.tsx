@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -45,12 +45,14 @@ export function PageHeader({
             <Breadcrumb>
               <BreadcrumbList>
                 {crumbs.map((crumb) => (
-                  <BreadcrumbItem key={crumb.href}>
-                    <BreadcrumbLink asChild>
-                      <Link href={crumb.href}>{crumb.label}</Link>
-                    </BreadcrumbLink>
+                  <Fragment key={crumb.href}>
+                    <BreadcrumbItem>
+                      <BreadcrumbLink asChild>
+                        <Link href={crumb.href}>{crumb.label}</Link>
+                      </BreadcrumbLink>
+                    </BreadcrumbItem>
                     <BreadcrumbSeparator />
-                  </BreadcrumbItem>
+                  </Fragment>
                 ))}
                 <BreadcrumbItem>
                   <BreadcrumbPage>{title}</BreadcrumbPage>
