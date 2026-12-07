@@ -81,8 +81,6 @@ export async function listSubjects() {
   }));
 }
 
-export type SubjectSummary = Awaited<ReturnType<typeof listSubjects>>[number];
-
 export async function getSubject(subjectId: string) {
   if (!isId(subjectId)) return null;
   const supabase = await createClient();

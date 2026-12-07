@@ -63,8 +63,6 @@ export const objectiveFields = z.object({
   marking_guide: optionalText,
 });
 
-export type ObjectiveText = z.infer<typeof objectiveFields>;
-
 // Names match without regard to case or repeated spaces.
 export function sameName(a: string, b: string) {
   const normal = (value: string) =>

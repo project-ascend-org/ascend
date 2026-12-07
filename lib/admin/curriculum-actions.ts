@@ -361,8 +361,7 @@ async function placeWrapUp(lessonId: string, wrapUpId: string | null) {
     .from("objectives")
     .update({ is_wrap_up: false })
     .eq("lesson_id", lessonId)
-    .is("deleted_at", null)
-    .neq("objective_id", wrapUpId ?? "00000000-0000-0000-0000-000000000000");
+    .is("deleted_at", null);
   if (clearError) return clearError.code;
   if (!wrapUpId) return null;
 
