@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { saveLocaleCookie } from "@/lib/i18n/cookie";
 import { createClient } from "@/lib/supabase/server";
+import { clearThemeCookie, saveThemeCookie } from "@/lib/theme/cookie";
+import { resolveTheme } from "@/lib/theme/themes";
 import { credentialsSchema, usernameToEmail } from "./credentials";
 import { homePath, isRole, signInPath } from "./routes";
 
@@ -45,15 +47,17 @@ export async function signIn(
     return { error: "invalid", username };
   }
 
-  // The profile's language replaces the device's, since laptops are shared.
+  // The profile's language and theme replace the device's, since laptops
+  // are shared.
   const { data: profile } = await supabase
     .from("profiles")
-    .select("language_id")
+    .select("language_id, theme")
     .eq("profile_id", data.claims.sub)
     .single();
   if (isLocale(profile?.language_id)) {
     await saveLocaleCookie(profile.language_id);
   }
+  await saveThemeCookie(resolveTheme(profile?.theme, role));
 
   redirect(homePath(role));
 }
@@ -62,5 +66,6 @@ export async function signOut() {
   const supabase = await createClient();
   // Only this device. The user may be signed in elsewhere.
   await supabase.auth.signOut({ scope: "local" });
+  await clearThemeCookie();
   redirect(signInPath);
 }

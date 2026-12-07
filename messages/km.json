@@ -3,9 +3,12 @@
     "title": "Ascend"
   },
   "Auth": {
-    "title": "ចូលគណនី",
+    "welcome": "សូមស្វាគមន៍",
+    "hint": "ចូលដោយប្រើឈ្មោះអ្នកប្រើ និងពាក្យសម្ងាត់របស់អ្នក។",
     "username": "ឈ្មោះអ្នកប្រើ",
     "password": "ពាក្យសម្ងាត់",
+    "showPassword": "បង្ហាញពាក្យសម្ងាត់",
+    "hidePassword": "លាក់ពាក្យសម្ងាត់",
     "signIn": "ចូលគណនី",
     "signOut": "ចាកចេញ",
     "errors": {
@@ -20,6 +23,14 @@
   },
   "LanguageSwitcher": {
     "label": "ភាសា"
+  },
+  "Settings": {
+    "label": "ការកំណត់",
+    "theme": "រូបរាង"
+  },
+  "Themes": {
+    "light": "ភ្លឺ",
+    "dark": "ងងឹត"
   },
   "Admin": {
     "nav": {
@@ -52,7 +63,8 @@
       "languageId": "សូមជ្រើសរើសភាសា។",
       "classIds": "សូមជ្រើសរើសថ្នាក់តែមួយគត់សម្រាប់សិស្ស។",
       "examplePreferences": "សូមសរសេរតិចជាង ១០០០ តួ។",
-      "deliveryPreferences": "សូមសរសេរតិចជាង ១០០០ តួ។"
+      "deliveryPreferences": "សូមសរសេរតិចជាង ១០០០ តួ។",
+      "theme": "សូមជ្រើសរើសរូបរាង។"
     },
     "schools": {
       "title": "សាលារៀន",
@@ -119,7 +131,6 @@
       "examplePreferences": "ចំណូលចិត្តលើឧទាហរណ៍",
       "deliveryPreferences": "ចំណូលចិត្តលើរបៀបពន្យល់",
       "theme": "រូបរាង",
-      "defaultTheme": "លំនាំដើម",
       "created": "កាលបរិច្ឆេទបង្កើត",
       "create": "បង្កើតគណនី"
     },

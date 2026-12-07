@@ -3,9 +3,12 @@
     "title": "Ascend"
   },
   "Auth": {
-    "title": "Sign in",
+    "welcome": "Welcome",
+    "hint": "Sign in with your username and password.",
     "username": "Username",
     "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "signIn": "Sign in",
     "signOut": "Sign out",
     "errors": {
@@ -20,6 +23,14 @@
   },
   "LanguageSwitcher": {
     "label": "Language"
+  },
+  "Settings": {
+    "label": "Settings",
+    "theme": "Theme"
+  },
+  "Themes": {
+    "light": "Light",
+    "dark": "Dark"
   },
   "Admin": {
     "nav": {
@@ -52,7 +63,8 @@
       "languageId": "Choose a language.",
       "classIds": "Choose exactly one class for a student.",
       "examplePreferences": "Keep this under 1,000 characters.",
-      "deliveryPreferences": "Keep this under 1,000 characters."
+      "deliveryPreferences": "Keep this under 1,000 characters.",
+      "theme": "Choose a theme."
     },
     "schools": {
       "title": "Schools",
@@ -119,7 +131,6 @@
       "examplePreferences": "Example preferences",
       "deliveryPreferences": "Delivery preferences",
       "theme": "Theme",
-      "defaultTheme": "Default",
       "created": "Created",
       "create": "Create account"
     },

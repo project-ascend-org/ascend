@@ -149,6 +149,8 @@ export async function updateAccount(
         account.role === "student" ? account.examplePreferences : null,
       delivery_preferences:
         account.role === "student" ? account.deliveryPreferences : null,
+      // Reaches the user's devices when they next sign in.
+      theme: account.theme,
     })
     .eq("profile_id", profileId);
   if (profileError) {

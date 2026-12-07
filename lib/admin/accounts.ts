@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { newPasswordSchema, usernameSchema } from "@/lib/auth/credentials";
 import { locales } from "@/lib/i18n/config";
+import { isThemeFor } from "@/lib/theme/themes";
 
 // The admin manages students and teachers. Admin accounts are set up by hand
 // in Supabase.
@@ -43,8 +44,10 @@ export const accountSchema = z
     ...accountFields,
     examplePreferences: preferencesSchema,
     deliveryPreferences: preferencesSchema,
+    theme: z.string(),
   })
-  .refine(fitsClassRule, { path: ["classIds"] });
+  .refine(fitsClassRule, { path: ["classIds"] })
+  .refine(({ theme, role }) => isThemeFor(theme, role), { path: ["theme"] });
 
 // Reads the account form. Fields a form leaves out are ignored by the schema.
 export function readAccountForm(formData: FormData) {
@@ -57,5 +60,6 @@ export function readAccountForm(formData: FormData) {
     classIds: formData.getAll("classIds"),
     examplePreferences: formData.get("examplePreferences") ?? "",
     deliveryPreferences: formData.get("deliveryPreferences") ?? "",
+    theme: formData.get("theme"),
   };
 }

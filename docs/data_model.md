@@ -59,7 +59,7 @@ Read: members of the class. Write: admin.
 | full_name | text | not null |
 | role | text | not null, check (student, teacher, admin) |
 | language_id | text | not null, FK languages, default 'km' |
-| theme | text | |
+| theme | text | Theme id from `lib/theme/themes.json`. Null means the default theme |
 | example_preferences | text | Students only |
 | delivery_preferences | text | Students only |
 | created_at | timestamptz | not null, default now() |

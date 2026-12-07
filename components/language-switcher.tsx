@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
+import { Flag } from "@/components/flags";
 import {
   Select,
   SelectContent,
@@ -12,7 +13,7 @@ import {
 import { locales, localeNames } from "@/lib/i18n/config";
 import { setLocale } from "@/lib/i18n/actions";
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ className }: { className?: string }) {
   const t = useTranslations("LanguageSwitcher");
   const locale = useLocale();
   const [isPending, startTransition] = useTransition();
@@ -23,12 +24,13 @@ export function LanguageSwitcher() {
       disabled={isPending}
       onValueChange={(value) => startTransition(() => setLocale(value))}
     >
-      <SelectTrigger aria-label={t("label")}>
+      <SelectTrigger aria-label={t("label")} className={className}>
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {locales.map((value) => (
           <SelectItem key={value} value={value} lang={value}>
+            <Flag locale={value} />
             {localeNames[value]}
           </SelectItem>
         ))}
