@@ -22,7 +22,9 @@ export type TranslationItem = {
 
 function isEmpty(value: TranslatableValue | undefined) {
   return (
-    value == null || value === "" || (Array.isArray(value) && value.length === 0)
+    value == null ||
+    value === "" ||
+    (Array.isArray(value) && value.length === 0)
   );
 }
 

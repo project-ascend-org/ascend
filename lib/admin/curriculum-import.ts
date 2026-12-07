@@ -132,14 +132,26 @@ export function readCurriculumFile(
   columns.forEach((column, index) => {
     if (column === "") return;
     if (!curriculumColumns.includes(column as Column)) {
-      mistakes.push({ line: header.line, problem: "unknownColumn", value: column });
+      mistakes.push({
+        line: header.line,
+        problem: "unknownColumn",
+        value: column,
+      });
     } else if (columns.indexOf(column) !== index) {
-      mistakes.push({ line: header.line, problem: "duplicateColumn", value: column });
+      mistakes.push({
+        line: header.line,
+        problem: "duplicateColumn",
+        value: column,
+      });
     }
   });
   for (const column of requiredCurriculumColumns) {
     if (!columns.includes(column)) {
-      mistakes.push({ line: header.line, problem: "missingColumn", value: column });
+      mistakes.push({
+        line: header.line,
+        problem: "missingColumn",
+        value: column,
+      });
     }
   }
   if (mistakes.length > 0) return { mistakes };
@@ -176,10 +188,18 @@ export function readCurriculumFile(
       if (cell(column) === "") problem("emptyCell", column);
     }
     const grade = Number(cell("grade"));
-    if (cell("grade") !== "" && !(Number.isInteger(grade) && grade >= 7 && grade <= 12)) {
+    if (
+      cell("grade") !== "" &&
+      !(Number.isInteger(grade) && grade >= 7 && grade <= 12)
+    ) {
       problem("grade", cell("grade"));
     }
-    for (const column of ["subject", "module", "lesson", "objective"] as const) {
+    for (const column of [
+      "subject",
+      "module",
+      "lesson",
+      "objective",
+    ] as const) {
       if (cell(column).length > maxNameLength) problem("tooLong", column);
     }
     for (const column of [
@@ -216,25 +236,36 @@ export function readCurriculumFile(
       subjects.set(subjectKey, subject);
     }
 
-    let module = modules.get(moduleKey);
-    if (!module) {
-      module = { line, grade, name: cell("module"), description: null, lessons: [] };
-      modules.set(moduleKey, module);
-      subject.modules.push(module);
+    let mod = modules.get(moduleKey);
+    if (!mod) {
+      mod = {
+        line,
+        grade,
+        name: cell("module"),
+        description: null,
+        lessons: [],
+      };
+      modules.set(moduleKey, mod);
+      subject.modules.push(mod);
     }
     const moduleDescription = cell("module_description") || null;
     if (moduleDescription) {
-      if (!module.description) module.description = moduleDescription;
-      else if (module.description !== moduleDescription) {
-        problem("moduleDescriptionDiffers", module.name);
+      if (!mod.description) mod.description = moduleDescription;
+      else if (mod.description !== moduleDescription) {
+        problem("moduleDescriptionDiffers", mod.name);
       }
     }
 
     let lesson = lessons.get(lessonKey);
     if (!lesson) {
-      lesson = { line, name: cell("lesson"), description: null, objectives: [] };
+      lesson = {
+        line,
+        name: cell("lesson"),
+        description: null,
+        objectives: [],
+      };
       lessons.set(lessonKey, lesson);
-      module.lessons.push(lesson);
+      mod.lessons.push(lesson);
     } else if (lessonKey !== lastLessonKey && !splitLessons.has(lessonKey)) {
       splitLessons.add(lessonKey);
       problem("lessonRowsApart", lesson.name);
@@ -248,7 +279,9 @@ export function readCurriculumFile(
       }
     }
 
-    if (lesson.objectives.some(({ name }) => sameName(name, cell("objective")))) {
+    if (
+      lesson.objectives.some(({ name }) => sameName(name, cell("objective")))
+    ) {
       problem("duplicateObjective", cell("objective"));
     }
     lesson.objectives.push({
@@ -267,9 +300,20 @@ export function readCurriculumFile(
   for (const lesson of lessons.values()) {
     const wrapUps = lesson.objectives.filter(({ isWrapUp }) => isWrapUp);
     if (wrapUps.length > 1) {
-      mistakes.push({ line: wrapUps[1].line, problem: "twoWrapUps", value: lesson.name });
-    } else if (wrapUps.length === 1 && lesson.objectives.at(-1) !== wrapUps[0]) {
-      mistakes.push({ line: wrapUps[0].line, problem: "wrapUpNotLast", value: lesson.name });
+      mistakes.push({
+        line: wrapUps[1].line,
+        problem: "twoWrapUps",
+        value: lesson.name,
+      });
+    } else if (
+      wrapUps.length === 1 &&
+      lesson.objectives.at(-1) !== wrapUps[0]
+    ) {
+      mistakes.push({
+        line: wrapUps[0].line,
+        problem: "wrapUpNotLast",
+        value: lesson.name,
+      });
     }
   }
 
@@ -434,13 +478,22 @@ export function planImport(
     objectives: [],
     removed: { subjects: [], modules: [], lessons: [], objectives: [] },
   };
-  const preview: ImportPreview = { added: [], updated: [], unchanged: 0, removed: [] };
+  const preview: ImportPreview = {
+    added: [],
+    updated: [],
+    unchanged: 0,
+    removed: [],
+  };
   const mistakes: CurriculumMistake[] = [];
 
-  const ref = (subject: string, module: { grade: number; name: string }, lesson: string) => ({
+  const ref = (
+    subject: string,
+    mod: { grade: number; name: string },
+    lesson: string,
+  ) => ({
     subject,
-    grade: module.grade,
-    module: module.name,
+    grade: mod.grade,
+    module: mod.name,
     lesson,
   });
 
@@ -471,17 +524,19 @@ export function planImport(
     }
   }
 
-  function removeModule(subject: string, module: ExistingModule) {
-    changes.removed.modules.push(module.id);
-    for (const lesson of module.lessons) {
-      preview.removed.push(ref(subject, module, lesson.name));
+  function removeModule(subject: string, mod: ExistingModule) {
+    changes.removed.modules.push(mod.id);
+    for (const lesson of mod.lessons) {
+      preview.removed.push(ref(subject, mod, lesson.name));
     }
   }
 
   if (mode === "add") {
     let subjectPosition = nextPosition(existing);
     for (const subject of imported) {
-      const oldSubject = existing.find(({ name }) => sameName(name, subject.name));
+      const oldSubject = existing.find(({ name }) =>
+        sameName(name, subject.name),
+      );
       const subjectId = oldSubject?.id ?? newId();
       if (!oldSubject) {
         changes.subjects.push({
@@ -493,30 +548,36 @@ export function planImport(
       const oldModules = oldSubject?.modules ?? [];
       const modulePositions = new Map<number, number>();
 
-      for (const module of subject.modules) {
+      for (const mod of subject.modules) {
         const oldModule = oldModules.find(
-          ({ grade, name }) => grade === module.grade && sameName(name, module.name),
+          ({ grade, name }) => grade === mod.grade && sameName(name, mod.name),
         );
         const moduleId = oldModule?.id ?? newId();
         if (!oldModule) {
           const position =
-            modulePositions.get(module.grade) ??
-            nextPosition(oldModules.filter(({ grade }) => grade === module.grade));
-          modulePositions.set(module.grade, position + 1);
+            modulePositions.get(mod.grade) ??
+            nextPosition(oldModules.filter(({ grade }) => grade === mod.grade));
+          modulePositions.set(mod.grade, position + 1);
           changes.modules.push({
             module_id: moduleId,
             subject_id: subjectId,
-            grade: module.grade,
+            grade: mod.grade,
             position,
-            name: module.name,
-            description: module.description,
+            name: mod.name,
+            description: mod.description,
           });
         }
         let lessonPosition = nextPosition(oldModule?.lessons ?? []);
 
-        for (const lesson of module.lessons) {
-          if (oldModule?.lessons.some(({ name }) => sameName(name, lesson.name))) {
-            mistakes.push({ line: lesson.line, problem: "duplicateLesson", value: lesson.name });
+        for (const lesson of mod.lessons) {
+          if (
+            oldModule?.lessons.some(({ name }) => sameName(name, lesson.name))
+          ) {
+            mistakes.push({
+              line: lesson.line,
+              problem: "duplicateLesson",
+              value: lesson.name,
+            });
             continue;
           }
           const lessonId = newId();
@@ -528,7 +589,7 @@ export function planImport(
             description: lesson.description,
           });
           writeObjectives(lesson.objectives, lessonId, []);
-          preview.added.push(ref(subject.name, module, lesson.name));
+          preview.added.push(ref(subject.name, mod, lesson.name));
         }
       }
     }
@@ -540,7 +601,9 @@ export function planImport(
     scope.kind === "subject"
       ? existing.find(({ id }) => id === scope.id)
       : scope.kind === "module"
-        ? existing.find(({ modules }) => modules.some(({ id }) => id === scope.id))
+        ? existing.find(({ modules }) =>
+            modules.some(({ id }) => id === scope.id),
+          )
         : undefined;
   const scopeModule =
     scope.kind === "module"
@@ -552,15 +615,26 @@ export function planImport(
 
   for (const subject of imported) {
     if (scopeSubject && !sameName(subject.name, scopeSubject.name)) {
-      mistakes.push({ line: subject.line, problem: "outsideScope", value: subject.name });
+      mistakes.push({
+        line: subject.line,
+        problem: "outsideScope",
+        value: subject.name,
+      });
       continue;
     }
-    for (const module of subject.modules) {
+    for (const mod of subject.modules) {
       if (
         scopeModule &&
-        !(module.grade === scopeModule.grade && sameName(module.name, scopeModule.name))
+        !(
+          mod.grade === scopeModule.grade &&
+          sameName(mod.name, scopeModule.name)
+        )
       ) {
-        mistakes.push({ line: module.line, problem: "outsideScope", value: module.name });
+        mistakes.push({
+          line: mod.line,
+          problem: "outsideScope",
+          value: mod.name,
+        });
       }
     }
   }
@@ -568,11 +642,11 @@ export function planImport(
 
   function writeLessons(
     subjectName: string,
-    module: ImportedModule,
+    mod: ImportedModule,
     moduleId: string,
     previous: readonly ExistingLesson[],
   ) {
-    module.lessons.forEach((lesson, index) => {
+    mod.lessons.forEach((lesson, index) => {
       const match = previous.find(({ name }) => sameName(name, lesson.name));
       const lessonId = match?.id ?? newId();
       changes.lessons.push({
@@ -583,15 +657,15 @@ export function planImport(
         description: lesson.description,
       });
       writeObjectives(lesson.objectives, lessonId, match?.objectives ?? []);
-      if (!match) preview.added.push(ref(subjectName, module, lesson.name));
+      if (!match) preview.added.push(ref(subjectName, mod, lesson.name));
       else if (lessonChanged(lesson, match)) {
-        preview.updated.push(ref(subjectName, module, lesson.name));
+        preview.updated.push(ref(subjectName, mod, lesson.name));
       } else preview.unchanged++;
     });
     for (const old of previous) {
-      if (!module.lessons.some(({ name }) => sameName(name, old.name))) {
+      if (!mod.lessons.some(({ name }) => sameName(name, old.name))) {
         changes.removed.lessons.push(old.id);
-        preview.removed.push(ref(subjectName, module, old.name));
+        preview.removed.push(ref(subjectName, mod, old.name));
       }
     }
   }
@@ -602,22 +676,22 @@ export function planImport(
     previous: readonly ExistingModule[],
   ) {
     const positions = new Map<number, number>();
-    for (const module of subject.modules) {
+    for (const mod of subject.modules) {
       const match = previous.find(
-        ({ grade, name }) => grade === module.grade && sameName(name, module.name),
+        ({ grade, name }) => grade === mod.grade && sameName(name, mod.name),
       );
-      const position = positions.get(module.grade) ?? 1;
-      positions.set(module.grade, position + 1);
+      const position = positions.get(mod.grade) ?? 1;
+      positions.set(mod.grade, position + 1);
       const moduleId = match?.id ?? newId();
       changes.modules.push({
         module_id: moduleId,
         subject_id: subjectId,
-        grade: module.grade,
+        grade: mod.grade,
         position,
-        name: module.name,
-        description: module.description,
+        name: mod.name,
+        description: mod.description,
       });
-      writeLessons(subject.name, module, moduleId, match?.lessons ?? []);
+      writeLessons(subject.name, mod, moduleId, match?.lessons ?? []);
     }
     for (const old of previous) {
       const kept = subject.modules.some(
@@ -628,17 +702,17 @@ export function planImport(
   }
 
   if (scope.kind === "module" && scopeSubject && scopeModule) {
-    const module = imported[0]?.modules[0];
-    if (module) {
+    const mod = imported[0]?.modules[0];
+    if (mod) {
       changes.modules.push({
         module_id: scopeModule.id,
         subject_id: scopeSubject.id,
         grade: scopeModule.grade,
         position: scopeModule.position,
-        name: module.name,
-        description: module.description,
+        name: mod.name,
+        description: mod.description,
       });
-      writeLessons(scopeSubject.name, module, scopeModule.id, scopeModule.lessons);
+      writeLessons(scopeSubject.name, mod, scopeModule.id, scopeModule.lessons);
     }
   } else if (scope.kind === "subject" && scopeSubject) {
     const subject = imported[0];
@@ -664,7 +738,7 @@ export function planImport(
     for (const old of existing) {
       if (!imported.some(({ name }) => sameName(name, old.name))) {
         changes.removed.subjects.push(old.id);
-        for (const module of old.modules) removeModule(old.name, module);
+        for (const mod of old.modules) removeModule(old.name, mod);
       }
     }
   }

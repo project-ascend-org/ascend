@@ -10,11 +10,15 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { PageHeader, PageMain, PageSection } from "@/components/admin/page-layout";
+import {
+  PageHeader,
+  PageMain,
+  PageSection,
+} from "@/components/admin/page-layout";
 import { TranslationStatus } from "@/components/admin/translation-status";
 import { Card, CardContent } from "@/components/ui/card";
 import { getAdminProfile, getOverviewCounts } from "@/lib/admin/queries";
-import { countStaleTranslations } from "@/lib/ai/curriculum-translation";
+import { countStaleTranslations } from "@/lib/admin/curriculum-translation";
 import { requireRole } from "@/lib/auth/session";
 
 // Reads the session, so the page waits for the request.
@@ -32,14 +36,22 @@ export default async function AdminPage() {
   const stats = [
     { key: "schools", icon: SchoolIcon, href: "/admin/schools" },
     { key: "classes", icon: PresentationIcon, href: "/admin/schools" },
-    { key: "students", icon: GraduationCapIcon, href: "/admin/accounts?role=student" },
+    {
+      key: "students",
+      icon: GraduationCapIcon,
+      href: "/admin/accounts?role=student",
+    },
     { key: "teachers", icon: UsersIcon, href: "/admin/accounts?role=teacher" },
     { key: "subjects", icon: LibraryIcon, href: "/admin/curriculum" },
     { key: "lessons", icon: BookOpenIcon, href: "/admin/curriculum" },
   ] as const;
 
   const shortcuts = [
-    { key: "importCurriculum", icon: UploadIcon, href: "/admin/curriculum/import" },
+    {
+      key: "importCurriculum",
+      icon: UploadIcon,
+      href: "/admin/curriculum/import",
+    },
     { key: "importAccounts", icon: UploadIcon, href: "/admin/accounts/import" },
     { key: "newAccount", icon: UserPlusIcon, href: "/admin/accounts/new" },
     { key: "addSchool", icon: SchoolIcon, href: "/admin/schools" },

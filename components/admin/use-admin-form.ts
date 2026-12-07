@@ -34,7 +34,11 @@ export function useAdminForm<State extends object>(
   useEffect(() => {
     if (!("ok" in state && state.ok)) return;
     if (resetOnSuccess) formRef.current?.reset();
-    toast.success(successMessage ?? t("saved"));
+    if ("warning" in state && typeof state.warning === "string") {
+      toast.warning(t(`warnings.${state.warning}`));
+    } else {
+      toast.success(successMessage ?? t("saved"));
+    }
     closeDialog?.();
     // Runs once for each result the action sends back.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -42,7 +46,9 @@ export function useAdminForm<State extends object>(
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    // The button that submitted can carry a value, such as a form's step.
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const formData = new FormData(event.currentTarget, submitter);
     startTransition(() => formAction(formData));
   }
 

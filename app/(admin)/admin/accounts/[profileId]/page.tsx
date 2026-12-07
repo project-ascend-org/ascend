@@ -92,7 +92,9 @@ export default async function AccountPage({
         <Card>
           <CardHeader>
             <CardTitle>{t("account.setPassword")}</CardTitle>
-            <CardDescription>{t("account.passwordDescription")}</CardDescription>
+            <CardDescription>
+              {t("account.passwordDescription")}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <PasswordForm action={setPassword.bind(null, account.profile_id)} />

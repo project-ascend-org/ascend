@@ -35,14 +35,39 @@
   "Admin": {
     "nav": {
       "label": "Admin menu",
-      "home": "Home",
+      "home": "Overview",
       "schools": "Schools",
-      "accounts": "Accounts"
+      "accounts": "Accounts",
+      "curriculum": "Curriculum"
     },
     "home": {
-      "title": "Admin",
-      "newAccount": "New account",
-      "importAccounts": "Import accounts"
+      "title": "Overview",
+      "newAccount": {
+        "title": "New account",
+        "description": "Create one student or teacher account."
+      },
+      "importAccounts": {
+        "title": "Import accounts",
+        "description": "Create many accounts from a CSV file."
+      },
+      "welcome": "Welcome back, {name}.",
+      "shortcuts": "Shortcuts",
+      "stats": {
+        "schools": "Schools",
+        "classes": "Classes",
+        "students": "Students",
+        "teachers": "Teachers",
+        "subjects": "Subjects",
+        "lessons": "Lessons"
+      },
+      "importCurriculum": {
+        "title": "Import curriculum",
+        "description": "Add or replace lessons from a CSV file."
+      },
+      "addSchool": {
+        "title": "Add a school",
+        "description": "Set up a school and its classes."
+      }
     },
     "save": "Save",
     "saved": "Saved.",
@@ -64,14 +89,25 @@
       "classIds": "Choose exactly one class for a student.",
       "examplePreferences": "Keep this under 1,000 characters.",
       "deliveryPreferences": "Keep this under 1,000 characters.",
-      "theme": "Choose a theme."
+      "theme": "Choose a theme.",
+      "description": "Keep this under 4,000 characters.",
+      "statement": "Enter a statement of up to 4,000 characters.",
+      "success_criteria": "Enter at least one success criterion, one per line, and no more than 20.",
+      "common_mistakes": "Enter no more than 20 common mistakes, one per line.",
+      "question": "Keep this under 4,000 characters.",
+      "marking_guide": "Keep this under 4,000 characters.",
+      "subject": "Choose a subject.",
+      "module": "Choose a module.",
+      "translationFailed": "The translation didn't finish. Check the internet connection and try again."
     },
     "schools": {
       "title": "Schools",
       "name": "School name",
       "add": "Add school",
       "classCount": "Classes",
-      "empty": "No schools yet."
+      "empty": "No schools yet.",
+      "description": "Schools and their classes. Open a school to add classes.",
+      "emptyDescription": "Add your first school, then its classes and accounts."
     },
     "school": {
       "classes": "Classes",
@@ -96,7 +132,8 @@
       "assignHint": "To add someone to this class, open their account and choose the class there.",
       "edit": "Edit class",
       "delete": "Delete class",
-      "deleteDescription": "This can't be undone."
+      "deleteDescription": "This can't be undone.",
+      "memberCount": "{count, plural, one {# person} other {# people}}"
     },
     "roles": {
       "student": "Student",
@@ -114,7 +151,9 @@
       "allClasses": "All classes",
       "allRoles": "All roles",
       "filter": "Filter",
-      "count": "{count, plural, one {# account} other {# accounts}}"
+      "count": "{count, plural, one {# account} other {# accounts}}",
+      "description": "Students and teachers who can sign in to Ascend.",
+      "newDescription": "Create a sign-in for one student or teacher."
     },
     "accountForm": {
       "username": "Username",
@@ -140,7 +179,9 @@
       "setPassword": "Set password",
       "passwordSet": "Password changed.",
       "delete": "Delete account",
-      "deleteDescription": "Their chats and progress are deleted too, and they can't sign in again. This can't be undone."
+      "deleteDescription": "Their chats and progress are deleted too, and they can't sign in again. This can't be undone.",
+      "summary": "{role} · {username} · Created {created}",
+      "passwordDescription": "Set a new password, then share it with them in person."
     },
     "import": {
       "back": "Accounts",
@@ -194,7 +235,220 @@
         "schoolNotFound": "Line {line}: there's no school called “{value}”.",
         "classNotFound": "Line {line}: that school has no class called “{value}”.",
         "classAmbiguous": "Line {line}: more than one class in that school is called “{value}”. Rename one of them first."
+      },
+      "description": "Create many student and teacher accounts at once from a CSV file.",
+      "uploadTitle": "Upload a file"
+    },
+    "saving": "Saving…",
+    "deleted": "Deleted.",
+    "warnings": {
+      "translationFailed": "Saved, but the translation didn't finish. Finish it from the curriculum page."
+    },
+    "curriculum": {
+      "title": "Curriculum",
+      "description": "Subjects, modules and lessons for every grade. Drag the handles to reorder them.",
+      "import": "Import CSV",
+      "addSubject": "Add subject",
+      "addSubjectDescription": "Enter the name in English. Ascend translates it into the other languages.",
+      "empty": "No curriculum yet.",
+      "emptyDescription": "Import a CSV file to add subjects, modules and lessons in one go.",
+      "gradeShort": "Grade {grade}",
+      "counts": "{modules, plural, one {# module} other {# modules}} · {lessons, plural, one {# lesson} other {# lessons}}",
+      "sourceHint": "English is the source. Saving it translates what changed into the other languages.",
+      "translationHint": "Translated from English automatically. Editing it here doesn't change English.",
+      "notTranslated": "Not translated yet. Write it here, or translate it again from English.",
+      "notTranslatedShort": "Not translated",
+      "subjectGrade": "{subject} · Grade {grade}",
+      "fields": {
+        "name": "Name",
+        "description": "Description",
+        "statement": "Statement",
+        "success_criteria": "Success criteria",
+        "common_mistakes": "Common mistakes",
+        "question": "Question",
+        "marking_guide": "Marking guide"
+      },
+      "hints": {
+        "success_criteria": "One per line. What a student does to show they've met the objective.",
+        "common_mistakes": "Optional. One per line.",
+        "question": "Optional. A question that checks the objective."
+      }
+    },
+    "subject": {
+      "description": "Choose a grade to see its modules. Drag modules and lessons to reorder them.",
+      "edit": "Edit subject",
+      "replace": "Replace from CSV",
+      "delete": "Delete subject",
+      "deleteDescription": "Its modules, lessons and objectives are deleted too. This can't be undone.",
+      "grades": "Grades",
+      "modulesTitle": "Grade {grade} modules",
+      "modulesDescription": "Open a lesson to edit it and its objectives.",
+      "noModules": "No grade {grade} modules yet.",
+      "noModulesDescription": "Add a module here, or import a CSV file."
+    },
+    "module": {
+      "add": "Add module",
+      "edit": "Edit module",
+      "move": "Move module",
+      "moveTitle": "Move {name}",
+      "replace": "Replace module from CSV",
+      "delete": "Delete module",
+      "deleteDescription": "Its lessons and objectives are deleted too. This can't be undone.",
+      "noLessons": "No lessons yet.",
+      "subject": "Subject"
+    },
+    "lesson": {
+      "add": "Add lesson",
+      "place": "Grade {grade} · {module}",
+      "move": "Move lesson",
+      "moveTitle": "Move {name}",
+      "moveTo": "Module",
+      "moved": "Lesson moved.",
+      "delete": "Delete lesson",
+      "deleteDescription": "Its objectives are deleted too. This can't be undone.",
+      "details": "Lesson details",
+      "objectives": "Objectives",
+      "objectivesDescription": "Drag the handles to reorder. The wrap-up always comes last.",
+      "addObjective": "Add objective",
+      "newWrapUp": "This is the lesson's wrap-up",
+      "wrapUp": "Wrap-up",
+      "editObjective": "Show or hide details",
+      "deleteObjective": "Delete objective",
+      "deleteObjectiveDescription": "This can't be undone.",
+      "noObjectives": "No objectives yet.",
+      "noObjectivesDescription": "Add the lesson's first objective.",
+      "objectiveCount": "{count, plural, one {# objective} other {# objectives}}",
+      "retranslate": "Translate again from English",
+      "retranslating": "Translating…",
+      "retranslateTitle": "Translate this lesson again?",
+      "retranslateDescription": "The lesson and its objectives are translated from English again. Edits to their translations are replaced.",
+      "retranslated": "Translated."
+    },
+    "sortable": {
+      "handle": "Reorder {name}",
+      "pickedUp": "Picked up {name} at position {position}.",
+      "movedTo": "{name} moved to position {position}.",
+      "dropped": "{name} dropped at position {position}.",
+      "cancelled": "Moving {name} was cancelled.",
+      "instructions": "To reorder, press space or enter to pick up an item. Move it with the arrow keys, then press space or enter to drop it, or escape to cancel.",
+      "failed": "The new order wasn't saved. Try again."
+    },
+    "translation": {
+      "waiting": "{count, plural, one {# item needs} other {# items need}} translating.",
+      "running": "Translating… {count, plural, one {# item} other {# items}} left.",
+      "failed": "Translation stopped with {count, plural, one {# item} other {# items}} left.",
+      "description": "New and changed English text is translated automatically. Some of it didn't finish.",
+      "start": "Translate now",
+      "retry": "Try again",
+      "progress": "Translation progress",
+      "done": "Translation finished."
+    },
+    "curriculumImport": {
+      "back": "Curriculum",
+      "title": "Import curriculum",
+      "description": "Add or replace lessons from a CSV file. English text is translated automatically.",
+      "template": "Download template",
+      "uploadTitle": "Upload a file",
+      "steps": {
+        "template": "Download the template. It has a sample lesson to copy from.",
+        "rows": "Add one row for each objective. Repeat the subject, module and lesson on each of their rows.",
+        "save": "Save it as CSV UTF-8. In Excel: File > Save As > CSV UTF-8 (Comma delimited).",
+        "check": "Upload and check it. Nothing changes until you've seen the preview and imported it."
+      },
+      "mode": "What to do",
+      "modes": {
+        "add": "Add lessons",
+        "addDescription": "Add the file's lessons. Lessons already in Ascend stay as they are.",
+        "replace": "Replace",
+        "replaceDescription": "Make part of the curriculum match the file. Lessons not in the file are deleted."
+      },
+      "scope": "What to replace",
+      "scopeAll": "The whole curriculum",
+      "scopeSubjects": "A subject",
+      "scopeModules": "A module",
+      "scopeHint": "Only this part changes. Lessons with the same name are updated in place, so classes and students' progress stay linked.",
+      "moduleOption": "{subject} · Grade {grade} · {name}",
+      "file": "CSV file",
+      "check": "Check file",
+      "checking": "Checking…",
+      "mistakesTitle": "Nothing was imported. Fix these mistakes in the file and check it again.",
+      "previewTitle": "Preview",
+      "previewDescription": "This is what importing the file changes. Nothing has changed yet.",
+      "nothingToImport": "The curriculum already matches this file.",
+      "changed": "The file or choices changed after the last check. Here's the new preview.",
+      "counts": {
+        "added": "New lessons",
+        "updated": "Updated lessons",
+        "unchanged": "Unchanged",
+        "removed": "Deleted lessons"
+      },
+      "lessonRef": "{subject} · Grade {grade} · {module} › {lesson}",
+      "more": "and {count} more",
+      "import": "Import",
+      "importing": "Importing…",
+      "imported": "Curriculum imported.",
+      "confirmTitle": "Delete lessons?",
+      "confirmDescription": "{count, plural, one {# lesson isn't} other {# lessons aren't}} in the file, so importing deletes {count, plural, one {it} other {them}}. This can't be undone.",
+      "confirm": "Import and delete",
+      "cancel": "Cancel",
+      "summary": "Imported {added} new, {updated} updated and {removed} deleted lessons.",
+      "viewCurriculum": "View curriculum",
+      "columnsTitle": "Columns",
+      "columnsDescription": "One row is one objective. Row order sets the order of subjects, modules, lessons and objectives.",
+      "column": "Column",
+      "whatToEnter": "What to enter",
+      "optional": "Optional. {text}",
+      "columns": {
+        "subject": "The subject's name, like Wellbeing.",
+        "grade": "A grade from 7 to 12.",
+        "module": "The module's name.",
+        "module_description": "A short summary of the module.",
+        "lesson": "The lesson's name.",
+        "lesson_description": "A short summary of the lesson.",
+        "objective": "The objective's name. Each one in a lesson is different.",
+        "statement": "What the student learns, in a sentence or two.",
+        "success_criteria": "One per line, inside the cell.",
+        "common_mistakes": "One per line, inside the cell.",
+        "question": "A question that checks the objective.",
+        "marking_guide": "How to mark answers to the question.",
+        "wrap_up": "yes for the lesson's wrap-up, which must be its last objective."
+      },
+      "errors": {
+        "noFile": "Choose a CSV file.",
+        "tooLarge": "The file is larger than 9 MB. Split it into smaller files.",
+        "scope": "Choose what to replace. It may have been deleted.",
+        "failed": "The import didn't finish, so nothing changed. Check the internet connection and try again."
+      },
+      "problems": {
+        "unclosedQuote": "Line {line}: a quote mark is opened but never closed.",
+        "missingColumn": "Line {line}: the “{value}” column is missing.",
+        "unknownColumn": "Line {line}: “{value}” isn't a column Ascend knows.",
+        "duplicateColumn": "Line {line}: the “{value}” column appears twice.",
+        "noRows": "Line {line}: the file has no objectives in it.",
+        "tooManyRows": "Line {line}: the file has more than {max} rows. Split it into smaller files.",
+        "extraCells": "Line {line}: there are more cells than columns. Put quote marks around any text with a comma in it.",
+        "emptyCell": "Line {line}: the {value} cell is empty.",
+        "grade": "Line {line}: the grade must be a number from 7 to 12, not “{value}”.",
+        "tooLong": "Line {line}: the {value} cell is too long.",
+        "tooManyItems": "Line {line}: the {value} cell has too many lines.",
+        "wrapUp": "Line {line}: wrap_up must be yes, no or empty, not “{value}”.",
+        "twoWrapUps": "Line {line}: the lesson “{value}” has more than one wrap-up.",
+        "wrapUpNotLast": "Line {line}: the wrap-up of “{value}” must be its last objective.",
+        "lessonRowsApart": "Line {line}: the rows of the lesson “{value}” must be next to each other.",
+        "duplicateObjective": "Line {line}: the objective “{value}” appears twice in its lesson.",
+        "moduleDescriptionDiffers": "Line {line}: the module “{value}” has a different description on another row.",
+        "lessonDescriptionDiffers": "Line {line}: the lesson “{value}” has a different description on another row.",
+        "duplicateLesson": "Line {line}: the lesson “{value}” is already in that module. Use Replace to update it.",
+        "outsideScope": "Line {line}: “{value}” isn't in the part being replaced."
       }
     }
+  },
+  "UI": {
+    "close": "Close",
+    "toggleSidebar": "Show or hide the menu",
+    "sidebar": "Menu",
+    "sidebarDescription": "The main menu.",
+    "more": "More",
+    "breadcrumb": "Breadcrumb"
   }
 }

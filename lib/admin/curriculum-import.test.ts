@@ -63,7 +63,9 @@ describe("readCurriculumFile", () => {
   it("refuses a file without a required column", () => {
     const text = "subject,grade,module,lesson,objective,statement\nA,7,B,C,D,E";
     expect(readCurriculumFile(text)).toEqual({
-      mistakes: [{ line: 1, problem: "missingColumn", value: "success_criteria" }],
+      mistakes: [
+        { line: 1, problem: "missingColumn", value: "success_criteria" },
+      ],
     });
   });
 
@@ -210,7 +212,10 @@ describe("planImport: add", () => {
       lessons: [],
       objectives: [],
     });
-    expect(preview.added.map(({ lesson }) => lesson)).toEqual(["Springs", "Water"]);
+    expect(preview.added.map(({ lesson }) => lesson)).toEqual([
+      "Springs",
+      "Water",
+    ]);
   });
 
   it("refuses lessons that already exist in their module", () => {
@@ -251,17 +256,22 @@ describe("planImport: replace", () => {
       lessons: ["pulls"],
       objectives: ["pushes-one"],
     });
-    expect(changes.modules).toMatchObject([{ module_id: "forces", position: 1 }]);
+    expect(changes.modules).toMatchObject([
+      { module_id: "forces", position: 1 },
+    ]);
     expect(preview.added.map(({ lesson }) => lesson)).toEqual(["Springs"]);
     expect(preview.updated.map(({ lesson }) => lesson)).toEqual(["Pushes"]);
     expect(preview.removed.map(({ lesson }) => lesson)).toEqual(["Pulls"]);
   });
 
   it("removes modules and subjects outside the file only within the scope", () => {
-    const subjectScope = plan(read([row("Pushes", "One"), row("Pushes", "Two")]), {
-      mode: "replace",
-      scope: { kind: "subject", id: "science" },
-    });
+    const subjectScope = plan(
+      read([row("Pushes", "One"), row("Pushes", "Two")]),
+      {
+        mode: "replace",
+        scope: { kind: "subject", id: "science" },
+      },
+    );
     expect(subjectScope.changes.removed).toEqual({
       subjects: [],
       modules: ["energy"],
