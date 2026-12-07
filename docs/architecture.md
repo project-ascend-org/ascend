@@ -34,6 +34,7 @@ proxy.ts           session refresh, IP allowlist, role-based route protection
 app/               routes: (student), (teacher), (admin), api/ for scheduled jobs
 components/
   admin/           admin area forms, filters and delete confirmations
+  sign-in/         sign-in page background drawings and their animations
   ui/              shadcn components, the only place the UI library is imported
 content/
   toolkit/         teacher toolkit articles, one Markdown file per article per language (en, km)
@@ -43,6 +44,7 @@ lib/
   auth/            credentials, sign-in and sign-out, role routing, session checks
   i18n/            language config, language choice, message loading
   supabase/        browser, server and admin database clients, generated types
+  theme/           themes file, theme CSS, theme choice and cookie
 messages/          interface text (en, km)
 prompts/           AI prompts, one file per prompt
 supabase/
