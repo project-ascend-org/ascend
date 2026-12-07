@@ -1,6 +1,7 @@
 import "server-only";
 import type { PostgrestError } from "@supabase/supabase-js";
 import { z } from "zod";
+import { getSessionUser } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
 import { accountRoles } from "./accounts";
 
@@ -142,4 +143,41 @@ export async function getAccount(profileId: string) {
       .in("role", accountRoles)
       .maybeSingle(),
   );
+}
+
+// The signed-in admin's name, for the side menu. Null for anyone else.
+export async function getAdminProfile() {
+  const user = await getSessionUser();
+  if (user?.role !== "admin") return null;
+  const supabase = await createClient();
+  return must(
+    await supabase
+      .from("profiles")
+      .select("full_name, username")
+      .eq("profile_id", user.id)
+      .maybeSingle(),
+  );
+}
+
+// Counts for the overview page.
+export async function getOverviewCounts() {
+  const supabase = await createClient();
+  const count = async (
+    query: PromiseLike<{ count: number | null; error: PostgrestError | null }>,
+  ) => {
+    const { count, error } = await query;
+    if (error) throw new Error(`Admin query failed: ${error.code}`);
+    return count ?? 0;
+  };
+  const head = { count: "exact", head: true } as const;
+  const [schools, classes, students, teachers, subjects, lessons] =
+    await Promise.all([
+      count(supabase.from("schools").select("*", head)),
+      count(supabase.from("classes").select("*", head)),
+      count(supabase.from("profiles").select("*", head).eq("role", "student")),
+      count(supabase.from("profiles").select("*", head).eq("role", "teacher")),
+      count(supabase.from("subjects").select("*", head).is("deleted_at", null)),
+      count(supabase.from("lessons").select("*", head).is("deleted_at", null)),
+    ]);
+  return { schools, classes, students, teachers, subjects, lessons };
 }

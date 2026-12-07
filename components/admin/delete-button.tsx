@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import {
@@ -46,7 +47,13 @@ export function DeleteButton({
     <div className="flex flex-col gap-2">
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <Button variant="destructive" disabled={pending} className="w-fit">
+          <Button
+            variant="destructive"
+            size="lg"
+            disabled={pending}
+            className="w-fit"
+          >
+            <Trash2Icon />
             {label}
           </Button>
         </AlertDialogTrigger>

@@ -1,7 +1,15 @@
-import Link from "next/link";
+import { DownloadIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { ImportForm } from "@/components/admin/import-form";
+import { PageHeader, PageMain } from "@/components/admin/page-layout";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Table,
   TableBody,
@@ -26,52 +34,63 @@ export default async function ImportPage() {
   const t = await getTranslations("Admin.import");
 
   return (
-    <main className="flex flex-1 flex-col gap-6 p-4">
-      <div className="flex flex-col gap-1">
-        <Link
-          href="/admin/accounts"
-          className="text-muted-foreground text-sm underline-offset-4 hover:underline"
-        >
-          {t("back")}
-        </Link>
-        <h1 className="text-2xl font-semibold">{t("title")}</h1>
-      </div>
+    <PageMain>
+      <PageHeader
+        title={t("title")}
+        description={t("description")}
+        crumbs={[{ label: t("back"), href: "/admin/accounts" }]}
+        actions={
+          <Button asChild variant="outline" size="lg">
+            <a href={templateHref} download="ascend-accounts.csv">
+              <DownloadIcon />
+              {t("template")}
+            </a>
+          </Button>
+        }
+      />
 
-      <section className="flex max-w-2xl flex-col gap-4">
-        <ol className="ml-4 flex list-decimal flex-col gap-1">
-          <li>{t("steps.template")}</li>
-          <li>{t("steps.save")}</li>
-          <li>{t("steps.upload")}</li>
-        </ol>
-        <Button asChild variant="outline" className="w-fit">
-          <a href={templateHref} download="ascend-accounts.csv">
-            {t("template")}
-          </a>
-        </Button>
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
+        <Card>
+          <CardHeader>
+            <CardTitle>{t("uploadTitle")}</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-6">
+            <ol className="text-muted-foreground ml-4 flex list-decimal flex-col gap-1.5 text-sm">
+              <li>{t("steps.template")}</li>
+              <li>{t("steps.save")}</li>
+              <li>{t("steps.upload")}</li>
+            </ol>
+            <ImportForm />
+          </CardContent>
+        </Card>
 
-        <h2 className="text-lg font-semibold">{t("columnsTitle")}</h2>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>{t("column")}</TableHead>
-              <TableHead>{t("whatToEnter")}</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {columns.map((column) => (
-              <TableRow key={column}>
-                <TableCell className="font-mono">{column}</TableCell>
-                <TableCell className="whitespace-normal">
-                  {t(`columns.${column}`)}
-                </TableCell>
+        <Card className="gap-0 pb-0">
+          <CardHeader className="pb-4">
+            <CardTitle>{t("columnsTitle")}</CardTitle>
+            <CardDescription>{t("oneClass")}</CardDescription>
+          </CardHeader>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="pl-6">{t("column")}</TableHead>
+                <TableHead className="pr-6">{t("whatToEnter")}</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-        <p>{t("oneClass")}</p>
-      </section>
-
-      <ImportForm />
-    </main>
+            </TableHeader>
+            <TableBody>
+              {columns.map((column) => (
+                <TableRow key={column}>
+                  <TableCell className="py-3 pl-6 align-top font-mono text-xs">
+                    {column}
+                  </TableCell>
+                  <TableCell className="py-3 pr-6 whitespace-normal">
+                    {t(`columns.${column}`)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </Card>
+      </div>
+    </PageMain>
   );
 }
