@@ -2,25 +2,16 @@ import { LogOutIcon } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Logo } from "@/components/logo";
-import { SettingsMenu, type ThemeChoice } from "@/components/settings-menu";
+import { SettingsMenu } from "@/components/settings-menu";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth/actions";
 import { homePath } from "@/lib/auth/routes";
-import { getCurrentTheme } from "@/lib/theme/current";
-import { themes, themesFor } from "@/lib/theme/themes";
+import { getThemeChoices } from "@/lib/theme/current";
 
-// Shared header for the student, teacher and admin areas.
+// Shared header for the student and teacher areas.
 export async function AppHeader() {
   const t = await getTranslations();
-  const { id, role } = await getCurrentTheme();
-  const choices: ThemeChoice[] = (role ? themesFor(role) : []).map(
-    (option) => ({
-      id: option,
-      dark: themes[option].dark,
-      background: themes[option].colors.background,
-      primary: themes[option].colors.primary,
-    }),
-  );
+  const { id, role, choices } = await getThemeChoices();
 
   return (
     <header className="bg-card flex items-center justify-between gap-4 border-b px-4 py-3">

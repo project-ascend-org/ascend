@@ -23,7 +23,7 @@ export function PasswordForm({
   const { state, pending, formProps } = useAdminForm(
     action,
     {},
-    { resetOnSuccess: true },
+    { resetOnSuccess: true, successMessage: t("account.passwordSet") },
   );
 
   return (
@@ -44,7 +44,7 @@ export function PasswordForm({
           <FieldDescription>{t("accountForm.passwordHint")}</FieldDescription>
           <FieldMessage state={state} field="password" />
         </Field>
-        <FormMessage state={state} success={t("account.passwordSet")} />
+        <FormMessage state={state} />
         <Button type="submit" disabled={pending} className="w-fit">
           {t("account.setPassword")}
         </Button>

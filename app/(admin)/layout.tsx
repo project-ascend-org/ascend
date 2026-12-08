@@ -1,12 +1,28 @@
-import { AdminNav } from "@/components/admin/admin-nav";
-import { AppHeader } from "@/components/app-header";
+import { AdminSidebar } from "@/components/admin/admin-sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { getAdminProfile } from "@/lib/admin/queries";
+import { getThemeChoices } from "@/lib/theme/current";
 
-export default function AdminLayout({ children }: LayoutProps<"/">) {
+export default async function AdminLayout({ children }: LayoutProps<"/">) {
+  const [{ id, choices }, profile] = await Promise.all([
+    getThemeChoices(),
+    getAdminProfile(),
+  ]);
+
   return (
-    <>
-      <AppHeader />
-      <AdminNav />
-      {children}
-    </>
+    <TooltipProvider>
+      <SidebarProvider>
+        <AdminSidebar
+          name={profile?.full_name ?? ""}
+          username={profile?.username ?? ""}
+          theme={id}
+          themes={choices}
+        />
+        <SidebarInset>{children}</SidebarInset>
+      </SidebarProvider>
+      <Toaster position="bottom-right" />
+    </TooltipProvider>
   );
 }

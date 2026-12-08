@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { FieldError } from "@/components/ui/field";
 import type { FormState } from "@/lib/admin/form-state";
 
-// The message under a field, or the form's own error or success message.
+// The message under a field, or the form's own error. Successful saves show
+// a toast instead.
 export function FieldMessage({
   state,
   field,
@@ -17,21 +18,9 @@ export function FieldMessage({
   return error ? <FieldError>{t(error)}</FieldError> : null;
 }
 
-export function FormMessage({
-  state,
-  success,
-}: {
-  state: FormState;
-  success?: string;
-}) {
+export function FormMessage({ state }: { state: FormState }) {
   const t = useTranslations("Admin");
-  if (state.error) return <FieldError>{t(`errors.${state.error}`)}</FieldError>;
-  if (state.ok) {
-    return (
-      <p role="status" className="text-muted-foreground text-sm">
-        {success ?? t("saved")}
-      </p>
-    );
-  }
-  return null;
+  return state.error ? (
+    <FieldError>{t(`errors.${state.error}`)}</FieldError>
+  ) : null;
 }
