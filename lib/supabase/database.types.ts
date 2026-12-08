@@ -780,7 +780,7 @@ export type Database = {
         Returns: undefined;
       };
       stale_curriculum_translations: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           item_id: string;
           kind: string;
