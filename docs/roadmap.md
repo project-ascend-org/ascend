@@ -14,7 +14,7 @@ A general guide to the order of work. GitHub issues set the actual scope and ord
    - [ ] Teacher lessons: teachers pick a subject, see their class's next lesson and what it contains, start and end it, and can browse other lessons, with simple teacher navigation that leaves room for the toolkit
    - [ ] Student lessons: students navigate to and open each lesson switched on for their class
 3. **Learning loop:** Students can work through a lesson with the AI tutor, one chat per objective, see each objective tick off, and finish with a wrap-up chat. Summaries of how each student did are saved.
-4. **Full lesson:** Lessons run as they will in class. Teachers can start the end-of-lesson quiz, which locks chats and is marked by AI. Students can speak instead of type, and the tutor adapts to their preferences.
+4. **Full lesson:** Lessons run as they will in class. Teachers end each lesson by starting the end-of-lesson quiz, which locks chats and is marked by AI. Students can speak instead of type, and the tutor adapts to their preferences.
 5. **Teacher dashboard:** Teachers can see their class's progress, summaries and quiz scores by objective.
 6. **Pilot ready:** The platform is ready for the first day of the pilot. Teachers can run research tests and questionnaires, consent and study groups are recorded, access is limited to school networks, and live services are on paid plans. Sign-ins end automatically each day, and auth rate limits allow a whole class to sign in at once. Curriculum translation follows an agreed glossary of key terms for each language.
 7. **Research analysis:** Student messages are classified each night, and research data can be exported without names. This can be built during the pilot, since messages are already stored.
