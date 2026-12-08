@@ -21,3 +21,4 @@
 - Cloud sessions can't run the app signed in (no Supabase access, no Docker), so signed-in pages are first seen in Steven's local test.
 - Prompts are `.txt` files, because the agent can't write `.md`. Code imports them with `?raw`, set up in `next.config.ts` and `lib/raw-imports.d.ts`.
 - English curriculum text is the source. A translation row older than its English row (`updated_at`) is out of date, and `stale_curriculum_translations()` lists them. A new translated table needs the `private.touch_translation` trigger and a branch in that function.
+- A class has one active lesson at a time: starting one ends the others. The teacher's End lesson button is temporary. In block 4, Start quiz replaces it, because every lesson ends with a quiz.
