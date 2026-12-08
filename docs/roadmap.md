@@ -11,7 +11,7 @@ A general guide to the order of work. GitHub issues set the actual scope and ord
    - [x] Themes: format current app to have a user friendly default UI and added themes json to switch between.
 2. **Lessons:** The admin can enter and import the curriculum. Teachers can choose which lessons their class can access, and students can reach them.
    - [x] Curriculum admin: admin adds, edits, orders and imports subjects, modules, lessons and objectives, and the existing admin area is reshaped to be cleaner and on theme
-   - [ ] Teacher lessons: teachers browse lessons by subject and grade, see what each contains, and switch lessons on for each class, with teacher navigation that leaves room for the toolkit
+   - [ ] Teacher lessons: teachers pick a subject, see their class's next lesson and what it contains, start and end it, and can browse other lessons, with simple teacher navigation that leaves room for the toolkit
    - [ ] Student lessons: students navigate to and open each lesson switched on for their class
 3. **Learning loop:** Students can work through a lesson with the AI tutor, one chat per objective, see each objective tick off, and finish with a wrap-up chat. Summaries of how each student did are saved.
 4. **Full lesson:** Lessons run as they will in class. Teachers can start the end-of-lesson quiz, which locks chats and is marked by AI. Students can speak instead of type, and the tutor adapts to their preferences.
