@@ -14,6 +14,8 @@
 - Content is soft-deleted (`deleted_at`). People are hard-deleted, cascading into `research`.
 - The admin reads every public table and writes every one not marked server only.
 - Soft-deleted rows are visible only to the admin.
+- Soft-deleting a subject, module or lesson soft-deletes everything inside it.
+- English is the source for content translations. A translation older than its English row (`updated_at`) is out of date.
 
 ## Tables
 
@@ -81,7 +83,9 @@ Read: self, teachers of the class, admin. Write: admin.
 | Column | Type | Notes |
 |---|---|---|
 | subject_id | uuid | PK |
+| position | smallint | not null, default 0. Order among subjects |
 | created_at | timestamptz | not null, default now() |
+| deleted_at | timestamptz | |
 
 Read: all signed-in users. Write: admin.
 
@@ -92,6 +96,7 @@ Read: all signed-in users. Write: admin.
 | subject_id | uuid | PK (with language_id), FK subjects |
 | language_id | text | PK (with subject_id), FK languages |
 | name | text | not null. e.g. "Mathematics" |
+| updated_at | timestamptz | not null, default now(). Changes only when the text changes |
 
 Read and write: same as `subjects`.
 
@@ -116,6 +121,7 @@ Read: all signed-in users. Write: admin.
 | language_id | text | PK (with module_id), FK languages |
 | name | text | not null |
 | description | text | |
+| updated_at | timestamptz | not null, default now(). Changes only when the text changes |
 
 Read and write: same as `modules`.
 
@@ -139,6 +145,7 @@ Read: teachers (all), students (lessons active in their classes). Write: admin.
 | language_id | text | PK (with lesson_id), FK languages |
 | name | text | not null |
 | description | text | |
+| updated_at | timestamptz | not null, default now(). Changes only when the text changes |
 
 Read and write: same as `lessons`.
 
@@ -179,6 +186,7 @@ Read: teachers, admin. Write: admin.
 | common_mistakes | jsonb | List |
 | question | text | End-of-lesson quiz question |
 | marking_guide | text | |
+| updated_at | timestamptz | not null, default now(). Changes only when the text changes |
 
 Read and write: same as `objectives`.
 
@@ -324,3 +332,13 @@ Read and write: server only.
 | created_at | timestamptz | not null, default now() |
 
 Read and write: server only.
+
+## Functions
+
+Admin only. They run with the caller's rights, so access rules still apply.
+
+| Function | Does |
+|---|---|
+| `apply_curriculum_import(changes jsonb)` | Writes a checked curriculum import in one transaction |
+| `reorder_curriculum(kind text, ids uuid[])` | Sets the order of subjects, modules, lessons or objectives |
+| `stale_curriculum_translations()` | Lists translations that are missing or older than their English text |
