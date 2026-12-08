@@ -167,31 +167,27 @@ select throws_ok(
 
 select tests.act_as('admin');
 
-select lives_ok(
-  format(
-    'select public.apply_curriculum_import(%L)',
-    jsonb_build_object(
-      'subjects', jsonb_build_array(jsonb_build_object(
-        'subject_id', tests.id('new_subject'), 'position', 2, 'name', 'Wellbeing')),
-      'modules', jsonb_build_array(jsonb_build_object(
-        'module_id', tests.id('new_module'), 'subject_id', tests.id('new_subject'),
-        'grade', 7, 'position', 1, 'name', 'Managing stress')),
-      'lessons', jsonb_build_array(jsonb_build_object(
-        'lesson_id', tests.id('new_lesson'), 'module_id', tests.id('new_module'),
-        'position', 1, 'name', 'Breathing and stress')),
-      'objectives', jsonb_build_array(
-        jsonb_build_object(
-          'objective_id', tests.id('objective'), 'lesson_id', tests.id('lesson_active'),
-          'position', 1, 'is_wrap_up', false, 'name', 'Objective',
-          'statement', 'Statement', 'success_criteria', '[]'::jsonb),
-        jsonb_build_object(
-          'objective_id', tests.id('new_objective'), 'lesson_id', tests.id('lesson_active'),
-          'position', 2, 'is_wrap_up', true, 'name', 'Wrap-up',
-          'statement', 'Connect the ideas', 'success_criteria', '["Links each idea"]'::jsonb)),
-      'removed', jsonb_build_object('lessons', jsonb_build_array(tests.id('lesson_b')))
-    )
-  ),
-  'The admin can import curriculum, moving the wrap-up to another objective'
+select public.apply_curriculum_import(
+  jsonb_build_object(
+    'subjects', jsonb_build_array(jsonb_build_object(
+      'subject_id', tests.id('new_subject'), 'position', 2, 'name', 'Wellbeing')),
+    'modules', jsonb_build_array(jsonb_build_object(
+      'module_id', tests.id('new_module'), 'subject_id', tests.id('new_subject'),
+      'grade', 7, 'position', 1, 'name', 'Managing stress')),
+    'lessons', jsonb_build_array(jsonb_build_object(
+      'lesson_id', tests.id('new_lesson'), 'module_id', tests.id('new_module'),
+      'position', 1, 'name', 'Breathing and stress')),
+    'objectives', jsonb_build_array(
+      jsonb_build_object(
+        'objective_id', tests.id('objective'), 'lesson_id', tests.id('lesson_active'),
+        'position', 1, 'is_wrap_up', false, 'name', 'Objective',
+        'statement', 'Statement', 'success_criteria', '[]'::jsonb),
+      jsonb_build_object(
+        'objective_id', tests.id('new_objective'), 'lesson_id', tests.id('lesson_active'),
+        'position', 2, 'is_wrap_up', true, 'name', 'Wrap-up',
+        'statement', 'Connect the ideas', 'success_criteria', '["Links each idea"]'::jsonb)),
+    'removed', jsonb_build_object('lessons', jsonb_build_array(tests.id('lesson_b')))
+  )
 );
 
 select results_eq(
@@ -200,7 +196,7 @@ select results_eq(
      order by position $$,
   $$ values (tests.id('objective'), 1::smallint, false),
             (tests.id('new_objective'), 2::smallint, true) $$,
-  'An import places objectives in its order'
+  'An import places objectives in its order and can move the wrap-up'
 );
 
 select ok(
