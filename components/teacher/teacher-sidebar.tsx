@@ -29,7 +29,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 import { UserMenu } from "@/components/user-menu";
 
@@ -156,14 +155,18 @@ export function TeacherSidebar({
   const toolkitActive = pathname.startsWith("/teacher/toolkit");
 
   return (
-    <Sidebar collapsible="icon" aria-label={t("nav.label")}>
+    <Sidebar
+      collapsible="none"
+      className="sticky top-0 h-svh border-r"
+      aria-label={t("nav.label")}
+    >
       <SidebarHeader className="gap-3 px-3 pt-4 pb-2">
         <Link
           href="/teacher"
-          className="text-primary flex items-center gap-2.5 rounded-md px-1 group-data-[collapsible=icon]:px-0"
+          className="text-primary flex items-center gap-2.5 rounded-md px-1"
         >
           <Logo className="h-7 shrink-0" />
-          <span className="font-heading text-xl font-semibold tracking-tight group-data-[collapsible=icon]:hidden">
+          <span className="font-heading text-xl font-semibold tracking-tight">
             {appName}
           </span>
         </Link>
@@ -181,7 +184,6 @@ export function TeacherSidebar({
                   asChild
                   size="lg"
                   isActive={active}
-                  tooltip={t(`nav.${key}`)}
                   className="text-[0.95rem]"
                 >
                   <Link href={href}>
@@ -201,7 +203,6 @@ export function TeacherSidebar({
                 asChild
                 size="lg"
                 isActive={toolkitActive}
-                tooltip={t("nav.toolkit")}
                 className="text-[0.95rem]"
               >
                 <Link href="/teacher/toolkit">
@@ -222,7 +223,6 @@ export function TeacherSidebar({
           themes={themes}
         />
       </SidebarFooter>
-      <SidebarRail />
     </Sidebar>
   );
 }

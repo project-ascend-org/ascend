@@ -8,8 +8,6 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export type Crumb = { label: string; href: string };
 
@@ -23,7 +21,7 @@ export function PageMain({ children }: { children: ReactNode }) {
   );
 }
 
-// The top of every page with a sidebar: the sidebar toggle and breadcrumbs,
+// The top of every page with a sidebar: breadcrumbs when the page has any,
 // then the title, a short description and the page's main actions.
 export function PageHeader({
   title,
@@ -38,31 +36,25 @@ export function PageHeader({
 }) {
   return (
     <header className="flex flex-col gap-5">
-      <div className="flex min-h-7 items-center gap-2">
-        <SidebarTrigger className="-ml-1.5" />
-        {crumbs.length > 0 && (
-          <>
-            <Separator orientation="vertical" className="mr-1 h-4!" />
-            <Breadcrumb>
-              <BreadcrumbList>
-                {crumbs.map((crumb) => (
-                  <Fragment key={crumb.href}>
-                    <BreadcrumbItem>
-                      <BreadcrumbLink asChild>
-                        <Link href={crumb.href}>{crumb.label}</Link>
-                      </BreadcrumbLink>
-                    </BreadcrumbItem>
-                    <BreadcrumbSeparator />
-                  </Fragment>
-                ))}
+      {crumbs.length > 0 && (
+        <Breadcrumb>
+          <BreadcrumbList>
+            {crumbs.map((crumb) => (
+              <Fragment key={crumb.href}>
                 <BreadcrumbItem>
-                  <BreadcrumbPage>{title}</BreadcrumbPage>
+                  <BreadcrumbLink asChild>
+                    <Link href={crumb.href}>{crumb.label}</Link>
+                  </BreadcrumbLink>
                 </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </>
-        )}
-      </div>
+                <BreadcrumbSeparator />
+              </Fragment>
+            ))}
+            <BreadcrumbItem>
+              <BreadcrumbPage>{title}</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      )}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1.5">
           <h1 className="font-heading text-3xl font-semibold tracking-tight">
