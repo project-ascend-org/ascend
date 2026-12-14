@@ -1,7 +1,7 @@
 import { DownloadIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { CurriculumImportForm } from "@/components/admin/curriculum-import-form";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { Button } from "@/components/ui/button";
 import {
   Card,

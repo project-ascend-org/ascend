@@ -1,7 +1,7 @@
 import { PresentationIcon } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { Card } from "@/components/ui/card";
 import {
   Empty,

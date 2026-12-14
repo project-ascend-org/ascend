@@ -13,7 +13,8 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export type Crumb = { label: string; href: string };
 
-// The main area of an admin page: a centered column with room to breathe.
+// The main area of a page in the admin and teacher areas: a centered column
+// with room to breathe.
 export function PageMain({ children }: { children: ReactNode }) {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-5 py-6 md:px-10 md:py-8">
@@ -22,8 +23,8 @@ export function PageMain({ children }: { children: ReactNode }) {
   );
 }
 
-// The top of every admin page: the sidebar toggle and breadcrumbs, then the
-// title, a short description and the page's main actions.
+// The top of every page with a sidebar: the sidebar toggle and breadcrumbs,
+// then the title, a short description and the page's main actions.
 export function PageHeader({
   title,
   description,
@@ -77,7 +78,7 @@ export function PageHeader({
   );
 }
 
-// A titled group of content on an admin page.
+// A titled group of content on a page.
 export function PageSection({
   title,
   description,

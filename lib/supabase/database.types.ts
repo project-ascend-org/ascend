@@ -222,24 +222,33 @@ export type Database = {
         Row: {
           class_id: string;
           created_at: string;
+          ended_at: string | null;
           is_active: boolean;
           lesson_id: string;
           quiz_active: boolean;
+          skipped_at: string | null;
+          started_at: string | null;
         };
         ComputedFields: never;
         Insert: {
           class_id: string;
           created_at?: string;
+          ended_at?: string | null;
           is_active?: boolean;
           lesson_id: string;
           quiz_active?: boolean;
+          skipped_at?: string | null;
+          started_at?: string | null;
         };
         Update: {
           class_id?: string;
           created_at?: string;
+          ended_at?: string | null;
           is_active?: boolean;
           lesson_id?: string;
           quiz_active?: boolean;
+          skipped_at?: string | null;
+          started_at?: string | null;
         };
         Relationships: [
           {
@@ -775,8 +784,16 @@ export type Database = {
     };
     Functions: {
       apply_curriculum_import: { Args: { changes: Json }; Returns: undefined };
+      end_lesson: {
+        Args: { class: string; lesson: string };
+        Returns: undefined;
+      };
       reorder_curriculum: {
         Args: { ids: string[]; kind: string };
+        Returns: undefined;
+      };
+      skip_lesson: {
+        Args: { class: string; lesson: string; skipped: boolean };
         Returns: undefined;
       };
       stale_curriculum_translations: {
@@ -787,6 +804,10 @@ export type Database = {
           language_id: string;
           lesson_id: string;
         }[];
+      };
+      start_lesson: {
+        Args: { class: string; lesson: string };
+        Returns: undefined;
       };
     };
     Enums: {

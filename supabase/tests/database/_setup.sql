@@ -106,11 +106,13 @@ insert into public.lessons (lesson_id, module_id, position, deleted_at) values
 insert into public.lesson_translations (lesson_id, language_id, name)
 select id, 'en', name from tests.fixtures where name like 'lesson_%';
 
+-- A class runs one lesson at a time. Class B's running lesson was deleted
+-- after it started.
 insert into public.lesson_classes (lesson_id, class_id, is_active) values
   (tests.id('lesson_active'), tests.id('class_a'), true),
   (tests.id('lesson_inactive'), tests.id('class_a'), false),
-  (tests.id('lesson_deleted'), tests.id('class_a'), true),
-  (tests.id('lesson_b'), tests.id('class_b'), true);
+  (tests.id('lesson_deleted'), tests.id('class_b'), true),
+  (tests.id('lesson_b'), tests.id('class_b'), false);
 
 insert into public.objectives (objective_id, lesson_id, position, is_wrap_up)
 values (tests.id('objective'), tests.id('lesson_active'), 1, true);

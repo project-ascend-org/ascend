@@ -35,6 +35,13 @@ select is_empty(
   'Students cannot start a quiz'
 );
 
+select tests.act_as('student_b1');
+
+select is_empty(
+  $$ select lesson_id from public.lessons $$,
+  'Students cannot see a deleted lesson, even while it is running'
+);
+
 -- Teachers
 
 select tests.act_as('teacher_a');
@@ -55,7 +62,7 @@ select results_eq(
 
 select isnt_empty(
   $$ update public.lesson_classes set is_active = true, quiz_active = true
-     where lesson_id = tests.id('lesson_inactive') returning 1 $$,
+     where lesson_id = tests.id('lesson_active') returning 1 $$,
   'Teachers can open a lesson and start its quiz for their class'
 );
 

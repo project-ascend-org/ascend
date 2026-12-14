@@ -2,7 +2,7 @@ import { PlusIcon, PresentationIcon, SchoolIcon } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { FormDialog } from "@/components/admin/form-dialog";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { SchoolForm } from "@/components/admin/school-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

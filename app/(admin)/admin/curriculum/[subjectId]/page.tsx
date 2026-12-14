@@ -16,11 +16,7 @@ import { CurriculumTextForm } from "@/components/admin/curriculum-text-form";
 import { CurriculumTextTabs } from "@/components/admin/curriculum-text-tabs";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { FormDialog } from "@/components/admin/form-dialog";
-import {
-  PageHeader,
-  PageMain,
-  PageSection,
-} from "@/components/admin/page-layout";
+import { PageHeader, PageMain, PageSection } from "@/components/page-layout";
 import { SortableList } from "@/components/admin/sortable-list";
 import { Button } from "@/components/ui/button";
 import {

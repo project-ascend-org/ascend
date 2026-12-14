@@ -2,26 +2,15 @@
 
 import {
   BookOpenIcon,
-  ChevronsUpDownIcon,
   LayoutDashboardIcon,
-  LogOutIcon,
   SchoolIcon,
   UsersIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useTransition } from "react";
 import { Logo } from "@/components/logo";
-import { ThemeRadioItems, type ThemeChoice } from "@/components/settings-menu";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import type { ThemeChoice } from "@/components/settings-menu";
 import {
   Sidebar,
   SidebarContent,
@@ -33,7 +22,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { signOut } from "@/lib/auth/actions";
+import { UserMenu } from "@/components/user-menu";
 
 const links = [
   { href: "/admin", key: "home", icon: LayoutDashboardIcon, also: [] },
@@ -74,7 +63,6 @@ export function AdminSidebar({
 }) {
   const t = useTranslations();
   const pathname = usePathname();
-  const [signingOut, startSignOut] = useTransition();
 
   return (
     <Sidebar collapsible="icon" aria-label={t("Admin.nav.label")}>
@@ -114,42 +102,12 @@ export function AdminSidebar({
       </SidebarContent>
 
       <SidebarFooter className="p-3">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <SidebarMenuButton size="lg" disabled={signingOut}>
-                  <span
-                    aria-hidden
-                    className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
-                  >
-                    {name.slice(0, 1).toUpperCase()}
-                  </span>
-                  <span className="flex min-w-0 flex-col text-left leading-tight">
-                    <span className="truncate font-medium">{name}</span>
-                    <span className="text-muted-foreground truncate text-xs">
-                      {username}
-                    </span>
-                  </span>
-                  <ChevronsUpDownIcon className="ml-auto" />
-                </SidebarMenuButton>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent side="top" align="start" className="w-56">
-                {themes.length > 1 && (
-                  <>
-                    <DropdownMenuLabel>{t("Settings.theme")}</DropdownMenuLabel>
-                    <ThemeRadioItems theme={theme} themes={themes} />
-                    <DropdownMenuSeparator />
-                  </>
-                )}
-                <DropdownMenuItem onSelect={() => startSignOut(signOut)}>
-                  <LogOutIcon />
-                  {t("Auth.signOut")}
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </SidebarMenuItem>
-        </SidebarMenu>
+        <UserMenu
+          name={name}
+          username={username}
+          theme={theme}
+          themes={themes}
+        />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
