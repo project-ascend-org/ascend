@@ -126,8 +126,7 @@ export async function getGradeCurriculum(grade: number, language: string) {
       .select(
         `subject_id, subject_translations(language_id, name),
          modules(module_id, position, module_translations(language_id, name),
-           lessons(lesson_id, position, lesson_translations(language_id, name, description),
-             objectives(count)))`,
+           lessons(lesson_id, position, lesson_translations(language_id, name, description)))`,
       )
       .eq("modules.grade", grade)
       .order("position")
@@ -146,7 +145,6 @@ export async function getGradeCurriculum(grade: number, language: string) {
             number: index + 1,
             name: text?.name ?? "",
             description: text?.description ?? null,
-            objectiveCount: lesson.objectives[0]?.count ?? 0,
           };
         }),
       }));

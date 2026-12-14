@@ -68,6 +68,7 @@ export function StartLessonButton({
 
   const button = (
     <Button
+      variant="success"
       size="lg"
       disabled={pending}
       className={className}
@@ -93,7 +94,7 @@ export function StartLessonButton({
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-          <AlertDialogAction onClick={start}>
+          <AlertDialogAction variant="success" onClick={start}>
             {t("start.label")}
           </AlertDialogAction>
         </AlertDialogFooter>
@@ -115,7 +116,12 @@ export function EndLessonButton({
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button size="lg" disabled={pending} className={className}>
+        <Button
+          variant="danger"
+          size="lg"
+          disabled={pending}
+          className={className}
+        >
           <SquareIcon />
           {t("end.label")}
         </Button>
@@ -132,6 +138,7 @@ export function EndLessonButton({
         <AlertDialogFooter>
           <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
           <AlertDialogAction
+            variant="danger"
             onClick={() => run(() => endLesson(classId, lessonId))}
           >
             {t("end.label")}

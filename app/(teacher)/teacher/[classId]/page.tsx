@@ -11,8 +11,10 @@ import {
 import { TabLinks } from "@/components/teacher/lesson-parts";
 import {
   EndedLessonCard,
+  largeButton,
   LessonCard,
   Notice,
+  UpNextCard,
 } from "@/components/teacher/today-cards";
 import { Button } from "@/components/ui/button";
 import {
@@ -147,9 +149,14 @@ export default async function TodayPage({
           time={t("today.startedAt", { time: time(runningRun?.startedAt) })}
           detailsHref={lessonHref(runningHere.id)}
           action={
-            <EndLessonButton {...lessonProps(runningHere)} className="px-5" />
+            <EndLessonButton
+              {...lessonProps(runningHere)}
+              className={largeButton}
+            />
           }
         />
+      ) : next && ended ? (
+        <UpNextCard name={next.name} detailsHref={lessonHref(next.id)} />
       ) : next ? (
         <LessonCard
           lesson={next}
@@ -160,7 +167,7 @@ export default async function TodayPage({
             <StartLessonButton
               {...lessonProps(next)}
               running={running?.name}
-              className="px-5"
+              className={largeButton}
             />
           }
           menu={<LessonMenu {...lessonProps(next)} skipped={false} />}

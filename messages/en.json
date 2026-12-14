@@ -492,6 +492,7 @@
       "place": "{module} · Lesson {number}",
       "startedAt": "Started {time}",
       "details": "Lesson details",
+      "viewDetails": "View details",
       "runningElsewhere": "{name} is in progress in {subject}.",
       "goToRunning": "Go to lesson",
       "ended": "Lesson ended",
@@ -509,7 +510,6 @@
       "description": "Every lesson in teaching order. Open one to see what it covers or start it.",
       "grades": "Grades",
       "module": "Module {number} · {name}",
-      "objectiveCount": "{count, plural, one {# objective} other {# objectives}}",
       "none": "No lessons for grade {grade}",
       "noneDescription": "Choose another grade."
     },

@@ -52,7 +52,7 @@ export function LessonStatusBadge({
   const t = useTranslations("Teacher.status");
   if (status === "active") {
     return (
-      <Badge>
+      <Badge variant="success">
         <CircleDotIcon />
         {t("active")}
       </Badge>

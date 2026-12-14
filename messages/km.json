@@ -492,6 +492,7 @@
       "place": "{module} · មេរៀនទី {number}",
       "startedAt": "បានចាប់ផ្តើម {time}",
       "details": "ព័ត៌មានលម្អិតមេរៀន",
+      "viewDetails": "មើលព័ត៌មានលម្អិត",
       "runningElsewhere": "{name} កំពុងដំណើរការក្នុងមុខវិជ្ជា {subject}។",
       "goToRunning": "ទៅកាន់មេរៀន",
       "ended": "មេរៀនបានបញ្ចប់",
@@ -509,7 +510,6 @@
       "description": "មេរៀនទាំងអស់តាមលំដាប់បង្រៀន។ បើកមេរៀនមួយដើម្បីមើលខ្លឹមសារ ឬចាប់ផ្តើមវា។",
       "grades": "កម្រិតថ្នាក់",
       "module": "ម៉ូឌុលទី {number} · {name}",
-      "objectiveCount": "គោលបំណង {count, plural, other {#}}",
       "none": "គ្មានមេរៀនសម្រាប់ថ្នាក់ទី {grade} ទេ",
       "noneDescription": "សូមជ្រើសរើសកម្រិតថ្នាក់ផ្សេង។"
     },

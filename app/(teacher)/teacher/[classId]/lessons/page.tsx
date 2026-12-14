@@ -121,15 +121,8 @@ export default async function LessonsPage({
                         <span className="text-muted-foreground w-6 shrink-0 text-right text-sm tabular-nums">
                           {lesson.number}
                         </span>
-                        <span className="flex min-w-0 flex-1 flex-col">
-                          <span className="truncate font-medium">
-                            {lesson.name}
-                          </span>
-                          <span className="text-muted-foreground text-sm">
-                            {t("lessons.objectiveCount", {
-                              count: lesson.objectiveCount,
-                            })}
-                          </span>
+                        <span className="min-w-0 flex-1 truncate font-medium">
+                          {lesson.name}
                         </span>
                         <LessonStatusBadge
                           status={lessonStatus(runOf.get(lesson.id))}
