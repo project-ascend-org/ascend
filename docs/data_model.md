@@ -241,23 +241,12 @@ Read: the student, teachers of their classes. Write: server only.
 | Column | Type | Notes |
 |---|---|---|
 | form_id | uuid | PK |
-| form_type | text | not null, check (research_test, questionnaire) |
-| name | text | not null. e.g. "Research test 1" |
+| lesson_id | uuid | not null, FK lessons. One live form of each type per lesson |
+| form_type | text | not null, check (research_test, questionnaire). The questionnaire comes first |
 | created_at | timestamptz | not null, default now() |
 | deleted_at | timestamptz | |
 
-Read: teachers, admin. Write: admin.
-
-### form_classes (public)
-
-| Column | Type | Notes |
-|---|---|---|
-| form_id | uuid | PK (with class_id), FK forms |
-| class_id | uuid | PK (with form_id), FK classes |
-| is_active | boolean | not null, default false. Form in progress for the class |
-| created_at | timestamptz | not null, default now() |
-
-Read: members of the class. Write: teachers of the class (add rows, switch `is_active`), admin.
+Read: teachers (all), students (forms of lessons active in their classes). Write: admin.
 
 ### questions (public)
 
