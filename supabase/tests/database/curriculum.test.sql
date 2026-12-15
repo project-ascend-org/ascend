@@ -241,6 +241,8 @@ select is_empty(
      union all
      select lesson_id from public.lessons where module_id = tests.id('module')
      union all
-     select objective_id from public.objectives where lesson_id = tests.id('lesson_active') $$,
-  'Deleting a subject hides its modules, lessons and objectives'
+     select objective_id from public.objectives where lesson_id = tests.id('lesson_active')
+     union all
+     select form_id from public.forms where lesson_id = tests.id('lesson_inactive') $$,
+  'Deleting a subject hides its modules, lessons, objectives and forms'
 );

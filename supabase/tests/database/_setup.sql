@@ -129,12 +129,9 @@ insert into public.objective_progress (profile_id, objective_id)
 select tests.id(student), tests.id('objective')
 from unnest(array['student_a1', 'student_a2', 'student_b1']) as student;
 
-insert into public.forms (form_id, form_type, name)
-values (tests.id('form'), 'research_test', 'Research test 1');
-
-insert into public.form_classes (form_id, class_id) values
-  (tests.id('form'), tests.id('class_a')),
-  (tests.id('form'), tests.id('class_b'));
+-- The inactive lesson holds forms instead of objectives.
+insert into public.forms (form_id, lesson_id, form_type)
+values (tests.id('form'), tests.id('lesson_inactive'), 'research_test');
 
 insert into public.questions (question_id, form_type, question_type, correct_option)
 values (tests.id('question'), 'research_test', 'multiple_choice', 1);
