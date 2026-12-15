@@ -85,12 +85,14 @@ export default async function TeacherLessonPage({
         <Badge variant="outline">{lesson.module}</Badge>
       </div>
 
-      <PageSection
-        title={t("lesson.objectives")}
-        description={t("lesson.objectivesDescription")}
-      >
-        <ObjectiveList objectives={lesson.objectives} />
-      </PageSection>
+      {lesson.objectives.length > 0 && (
+        <PageSection
+          title={t("lesson.objectives")}
+          description={t("lesson.objectivesDescription")}
+        >
+          <ObjectiveList objectives={lesson.objectives} />
+        </PageSection>
+      )}
     </PageMain>
   );
 }
