@@ -103,43 +103,6 @@ export type Database = {
           },
         ];
       };
-      form_classes: {
-        Row: {
-          class_id: string;
-          created_at: string;
-          form_id: string;
-          is_active: boolean;
-        };
-        ComputedFields: never;
-        Insert: {
-          class_id: string;
-          created_at?: string;
-          form_id: string;
-          is_active?: boolean;
-        };
-        Update: {
-          class_id?: string;
-          created_at?: string;
-          form_id?: string;
-          is_active?: boolean;
-        };
-        Relationships: [
-          {
-            foreignKeyName: "form_classes_class_id_fkey";
-            columns: ["class_id"];
-            isOneToOne: false;
-            referencedRelation: "classes";
-            referencedColumns: ["class_id"];
-          },
-          {
-            foreignKeyName: "form_classes_form_id_fkey";
-            columns: ["form_id"];
-            isOneToOne: false;
-            referencedRelation: "forms";
-            referencedColumns: ["form_id"];
-          },
-        ];
-      };
       form_questions: {
         Row: {
           form_id: string;
@@ -180,7 +143,7 @@ export type Database = {
           deleted_at: string | null;
           form_id: string;
           form_type: string;
-          name: string;
+          lesson_id: string;
         };
         ComputedFields: never;
         Insert: {
@@ -188,16 +151,24 @@ export type Database = {
           deleted_at?: string | null;
           form_id?: string;
           form_type: string;
-          name: string;
+          lesson_id: string;
         };
         Update: {
           created_at?: string;
           deleted_at?: string | null;
           form_id?: string;
           form_type?: string;
-          name?: string;
+          lesson_id?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "forms_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["lesson_id"];
+          },
+        ];
       };
       languages: {
         Row: {
