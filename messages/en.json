@@ -18,8 +18,7 @@
     }
   },
   "Areas": {
-    "student": "Student area",
-    "teacher": "Teacher area"
+    "student": "Student area"
   },
   "LanguageSwitcher": {
     "label": "Language"
@@ -458,5 +457,91 @@
     "sidebarDescription": "The main menu.",
     "more": "More",
     "breadcrumb": "Breadcrumb"
+  },
+  "Teacher": {
+    "nav": {
+      "label": "Teacher menu",
+      "today": "Today",
+      "lessons": "Lessons",
+      "toolkit": "Toolkit"
+    },
+    "grade": "Grade {grade}",
+    "cancel": "Cancel",
+    "moreActions": "More actions",
+    "errors": {
+      "failed": "Something went wrong. Check the internet connection and try again."
+    },
+    "classes": {
+      "title": "Your classes",
+      "description": "Choose the class you're teaching.",
+      "choose": "Choose a class",
+      "switch": "Switch class",
+      "running": "In progress: {name}",
+      "none": "No classes yet",
+      "noneDescription": "Ask your admin to add you to a class."
+    },
+    "subjects": "Subjects",
+    "status": {
+      "active": "In progress",
+      "done": "Done",
+      "skipped": "Skipped",
+      "next": "Up next"
+    },
+    "today": {
+      "title": "Today",
+      "place": "{module} · Lesson {number}",
+      "startedAt": "Started {time}",
+      "details": "Lesson details",
+      "viewDetails": "View details",
+      "runningElsewhere": "{name} is in progress in {subject}.",
+      "goToRunning": "Go to lesson",
+      "ended": "Lesson ended",
+      "endedAt": "Ended {time}",
+      "summary": "Class summary",
+      "summaryPlaceholder": "A summary of how the class did will appear here.",
+      "allDone": "Every lesson is done",
+      "allDoneDescription": "The class has finished or skipped every {subject} lesson for its grade. Open Lessons to teach one again.",
+      "noLessons": "No lessons yet",
+      "noLessonsDescription": "There are no lessons for grade {grade} yet.",
+      "browse": "Open Lessons"
+    },
+    "lessons": {
+      "title": "Lessons",
+      "description": "Every lesson in teaching order. Open one to see what it covers or start it.",
+      "grades": "Grades",
+      "module": "Module {number} · {name}",
+      "none": "No lessons for grade {grade}",
+      "noneDescription": "Choose another grade."
+    },
+    "lesson": {
+      "objectives": "Objectives",
+      "objectivesDescription": "Students work through each objective in its own chat.",
+      "wrapUp": "Wrap-up chat",
+      "successCriteria": "Students should be able to:"
+    },
+    "start": {
+      "label": "Start lesson",
+      "confirmTitle": "Start {name}?",
+      "confirmDescription": "{running} is still in progress. Starting this lesson ends it."
+    },
+    "end": {
+      "label": "End lesson",
+      "confirmTitle": "End {name}?",
+      "confirmDescription": "Students can't keep working on this lesson once it ends."
+    },
+    "skip": {
+      "label": "Skip lesson",
+      "confirmTitle": "Skip {name}?",
+      "confirmDescription": "It won't come up next any more. You can still start it from Lessons.",
+      "done": "{name} skipped.",
+      "undo": "Undo skip",
+      "undone": "{name} is back in the lesson order."
+    },
+    "toolkit": {
+      "title": "Toolkit",
+      "description": "Guides for running classes and using Ascend.",
+      "soon": "Coming soon",
+      "soonDescription": "Guides on running lessons, supporting students and using Ascend will appear here."
+    }
   }
 }

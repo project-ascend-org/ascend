@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { AccountForm } from "@/components/admin/account-form";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { Card, CardContent } from "@/components/ui/card";
 import { createAccount } from "@/lib/admin/account-actions";
 import { listClassOptions } from "@/lib/admin/queries";

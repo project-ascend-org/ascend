@@ -36,6 +36,7 @@ app/               routes: (student), (teacher), (admin), api/ for scheduled job
 components/
   admin/           admin shell, forms, delete confirmations, curriculum editing, import and translation status
   sign-in/         sign-in page background drawings and their animations
+  teacher/         teacher sidebar, Today cards, lesson start, end and skip, lesson lists
   ui/              shadcn components, the only place the UI library is imported
 content/
   toolkit/         teacher toolkit articles, one Markdown file per article per language (en, km)
@@ -45,6 +46,7 @@ lib/
   auth/            credentials, sign-in and sign-out, role routing, session checks
   i18n/            language config, language choice, message loading
   supabase/        browser, server and admin database clients, generated types
+  teacher/         teacher reads and actions, lesson status and next-lesson rules
   theme/           themes file, theme CSS, theme choice and cookie
 messages/          interface text (en, km)
 prompts/           AI prompts, one file per prompt
@@ -59,7 +61,7 @@ supabase/
 - **Voice input:** students can speak instead of typing. The recording is transcribed on the server and placed in the message box to review before sending. Audio is never stored.
 - **Accounts:** the admin creates every account. Users sign in with a username and password, with no email of their own. Each username maps to a placeholder email (`<username>@invalid.projectascend.org`). A Supabase Auth hook adds the user's role to their token, so the proxy routes by role without a database query.
 - **Curriculum import:** the admin writes the curriculum in English, typed in or imported from CSV. New and changed English text is translated into each other language by AI. A translation that is missing or older than its English text is out of date and gets translated again. The admin can correct any translation by hand.
-- **Teacher controls:** the teacher chooses which lessons their class can access. Starting a quiz, research test or questionnaire locks students' chats until it ends.
+- **Teacher controls:** the teacher starts and ends their class's lessons, one at a time per class. The next lesson is the earliest in the class's grade that hasn't been started or skipped. Starting a quiz, research test or questionnaire locks students' chats until it ends.
 - **Teacher analytics:** the dashboard reads the stored objective summaries. It never calls the AI.
 - **Teacher toolkit:** guides are Markdown files in content/toolkit/, rendered in the teacher area.
 - **Research classification:** student messages are submitted as a nightly batch, and results are collected on a later run.

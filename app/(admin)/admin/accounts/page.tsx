@@ -5,7 +5,7 @@ import {
   AccountFilters,
   type AccountFilterValues,
 } from "@/components/admin/account-filters";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

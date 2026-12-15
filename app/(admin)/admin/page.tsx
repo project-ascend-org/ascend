@@ -10,11 +10,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import {
-  PageHeader,
-  PageMain,
-  PageSection,
-} from "@/components/admin/page-layout";
+import { PageHeader, PageMain, PageSection } from "@/components/page-layout";
 import { TranslationStatus } from "@/components/admin/translation-status";
 import { Card, CardContent } from "@/components/ui/card";
 import { getAdminProfile, getOverviewCounts } from "@/lib/admin/queries";

@@ -31,6 +31,8 @@ const textPairs: [ColorName, ColorName][] = [
   ["primary", "card"],
   ["destructive", "background"],
   ["destructive", "card"],
+  ["destructive-foreground", "destructive"],
+  ["success-foreground", "success"],
 ];
 
 describe("themes.json", () => {

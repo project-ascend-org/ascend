@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { CurriculumTextForm } from "@/components/admin/curriculum-text-form";
 import { FormDialog } from "@/components/admin/form-dialog";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { SortableList } from "@/components/admin/sortable-list";
 import { TranslationStatus } from "@/components/admin/translation-status";
 import { Badge } from "@/components/ui/badge";

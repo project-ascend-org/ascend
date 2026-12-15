@@ -5,11 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { ClassForm } from "@/components/admin/class-form";
 import { DeleteButton } from "@/components/admin/delete-button";
 import { FormDialog } from "@/components/admin/form-dialog";
-import {
-  PageHeader,
-  PageMain,
-  PageSection,
-} from "@/components/admin/page-layout";
+import { PageHeader, PageMain, PageSection } from "@/components/page-layout";
 import { SchoolForm } from "@/components/admin/school-form";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";

@@ -155,11 +155,14 @@ Read and write: same as `lessons`.
 |---|---|---|
 | lesson_id | uuid | PK (with class_id), FK lessons |
 | class_id | uuid | PK (with lesson_id), FK classes |
-| is_active | boolean | not null, default false. Lesson available to the class |
+| is_active | boolean | not null, default false. Lesson running in the class. One per class |
 | quiz_active | boolean | not null, default false. End-of-lesson quiz in progress |
+| started_at | timestamptz | When the class first started the lesson |
+| ended_at | timestamptz | When the lesson last ended |
+| skipped_at | timestamptz | When the class skipped the lesson before starting it |
 | created_at | timestamptz | not null, default now() |
 
-Read: members of the class. Write: teachers of the class (add rows, switch `is_active` and `quiz_active`), admin.
+Read: members of the class. Write: teachers of the class (add rows, switch `is_active` and `quiz_active`, set the timestamps), admin.
 
 ### objectives (public)
 
@@ -335,10 +338,13 @@ Read and write: server only.
 
 ## Functions
 
-Admin only. They run with the caller's rights, so access rules still apply.
+They run with the caller's rights, so access rules still apply.
 
-| Function | Does |
-|---|---|
-| `apply_curriculum_import(changes jsonb)` | Writes a checked curriculum import in one transaction |
-| `reorder_curriculum(kind text, ids uuid[])` | Sets the order of subjects, modules, lessons or objectives |
-| `stale_curriculum_translations()` | Lists translations that are missing or older than their English text |
+| Function | Who | Does |
+|---|---|---|
+| `apply_curriculum_import(changes jsonb)` | Admin | Writes a checked curriculum import in one transaction |
+| `reorder_curriculum(kind text, ids uuid[])` | Admin | Sets the order of subjects, modules, lessons or objectives |
+| `stale_curriculum_translations()` | Admin | Lists translations that are missing or older than their English text |
+| `start_lesson(lesson uuid, class uuid)` | Class's teachers, admin | Starts a lesson for a class and ends any other lesson running there |
+| `end_lesson(lesson uuid, class uuid)` | Class's teachers, admin | Ends a running lesson |
+| `skip_lesson(lesson uuid, class uuid, skipped boolean)` | Class's teachers, admin | Skips a lesson the class hasn't started, or takes the skip back |

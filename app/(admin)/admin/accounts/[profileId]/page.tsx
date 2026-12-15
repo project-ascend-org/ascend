@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { AccountForm } from "@/components/admin/account-form";
 import { DeleteButton } from "@/components/admin/delete-button";
-import { PageHeader, PageMain } from "@/components/admin/page-layout";
+import { PageHeader, PageMain } from "@/components/page-layout";
 import { PasswordForm } from "@/components/admin/password-form";
 import {
   Card,
